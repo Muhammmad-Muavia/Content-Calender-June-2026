@@ -7,214 +7,98 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f0f1a;
-    --surface: #16162a;
-    --surface2: #1e1e35;
-    --border: #2a2a4a;
-    --text: #e8e8f0;
-    --muted: #8888aa;
-    --accent: #7c6af7;
-    --accent2: #f76ca8;
-    --ig: #e1306c;
-    --fb: #1877f2;
-    --wa: #25d366;
-    --niche1: #ff6b6b; --niche2: #4ecdc4; --niche3: #45b7d1;
-    --niche4: #96ceb4; --niche5: #ffeaa7; --niche6: #dda0dd;
-    --niche7: #98d8c8; --niche8: #87ceeb; --niche9: #f0e68c;
-    --niche10: #ffb347; --niche11: #b0c4de;
-    --week1: #6c63ff; --week2: #f72585; --week3: #4cc9f0; --week4: #06d6a0; --week5: #ffd166;
+    --bg:#0f0f1a;--surface:#16162a;--surface2:#1e1e35;--border:#2a2a4a;
+    --text:#e8e8f0;--muted:#8888aa;--accent:#7c6af7;--accent2:#f76ca8;
+    --ig:#e1306c;--fb:#1877f2;--wa:#25d366;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
-
-  /* ─── HEADER ─── */
-  .header {
-    background: linear-gradient(135deg, #1a0a2e 0%, #0f0f1a 40%, #0a1a2e 100%);
-    padding: 40px 32px 32px;
-    border-bottom: 1px solid var(--border);
-    position: relative; overflow: hidden;
-  }
-  .header::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 800px 400px at 20% 50%, rgba(124,106,247,0.12) 0%, transparent 70%),
-                radial-gradient(ellipse 600px 300px at 80% 30%, rgba(247,108,168,0.10) 0%, transparent 70%);
-  }
-  .header-inner { position: relative; max-width: 1600px; margin: 0 auto; }
-  .header h1 { font-family: 'DM Serif Display', serif; font-size: 2.6rem; line-height: 1.1;
-    background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #f9a8d4 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .header-sub { color: var(--muted); margin-top: 8px; font-size: 0.95rem; font-weight: 300; }
-  .stats-bar { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
-  .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 20px; display: flex; flex-direction: column; gap: 2px; }
-  .stat-num { font-size: 1.5rem; font-weight: 700; color: #fff; }
-  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .ig-num { color: var(--ig); } .fb-num { color: var(--fb); } .wa-num { color: var(--wa); }
-
-  /* ─── CONTROLS ─── */
-  .controls {
-    padding: 20px 32px; background: var(--surface);
-    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
-    backdrop-filter: blur(20px);
-  }
-  .controls-inner { max-width: 1600px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .search-box { flex: 1; min-width: 220px; position: relative; }
-  .search-box input {
-    width: 100%; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 16px 10px 40px; color: var(--text);
-    font-family: inherit; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
-  }
-  .search-box input:focus { border-color: var(--accent); }
-  .search-box::before { content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; }
-  .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
-  select, .filter-btn {
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 14px; color: var(--text);
-    font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; outline: none;
-  }
-  select:hover, .filter-btn:hover { border-color: var(--accent); }
-  select:focus { border-color: var(--accent); }
-  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .count-badge { background: rgba(124,106,247,0.15); border: 1px solid rgba(124,106,247,0.3);
-    border-radius: 20px; padding: 4px 14px; font-size: 0.8rem; color: #c4b5fd; margin-left: auto; }
-
-  /* ─── VIEW TABS ─── */
-  .view-tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: 10px; padding: 4px; }
-  .view-tab { padding: 7px 16px; border-radius: 7px; cursor: pointer; font-size: 0.85rem;
-    transition: all 0.2s; border: none; background: transparent; color: var(--muted); font-family: inherit; }
-  .view-tab.active { background: var(--accent); color: #fff; }
-
-  /* ─── MAIN ─── */
-  .main { padding: 24px 32px; max-width: 1600px; margin: 0 auto; }
-
-  /* ─── WEEK SECTION ─── */
-  .week-section { margin-bottom: 32px; }
-  .week-header {
-    display: flex; align-items: center; gap: 16px; margin-bottom: 16px;
-    padding: 12px 20px; border-radius: 12px; border-left: 4px solid;
-  }
-  .week-1 { border-color: var(--week1); background: rgba(108,99,255,0.06); }
-  .week-2 { border-color: var(--week2); background: rgba(247,37,133,0.06); }
-  .week-3 { border-color: var(--week3); background: rgba(76,201,240,0.06); }
-  .week-4 { border-color: var(--week4); background: rgba(6,214,160,0.06); }
-  .week-5 { border-color: var(--week5); background: rgba(255,209,102,0.06); }
-  .week-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #fff; }
-  .week-dates { font-size: 0.8rem; color: var(--muted); }
-  .week-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); background: var(--surface2);
-    border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; }
-
-  /* ─── CARD GRID ─── */
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
-
-  /* ─── CARD ─── */
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    cursor: pointer; position: relative;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); border-color: rgba(124,106,247,0.3); }
-  .card-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
-  .niche-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .card-niche { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); flex: 1; }
-  .platform-badge { padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
-  .plat-Instagram { background: rgba(225,48,108,0.15); color: var(--ig); border: 1px solid rgba(225,48,108,0.25); }
-  .plat-Facebook { background: rgba(24,119,242,0.15); color: var(--fb); border: 1px solid rgba(24,119,242,0.25); }
-  .plat-WhatsApp { background: rgba(37,211,102,0.15); color: var(--wa); border: 1px solid rgba(37,211,102,0.25); }
-  .post-type-badge { padding: 3px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 600;
-    background: rgba(124,106,247,0.15); color: #c4b5fd; border: 1px solid rgba(124,106,247,0.2); }
-  .card-body { padding: 0 16px 14px; }
-  .card-date { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .card-date .day-pill { background: var(--surface2); border-radius: 4px; padding: 2px 6px; font-size: 0.72rem; }
-  .card-time { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
-  .card-idea { font-weight: 600; font-size: 0.92rem; color: #fff; line-height: 1.4; margin-bottom: 8px; }
-  .card-hook { font-size: 0.8rem; color: #c4b5fd; font-style: italic; margin-bottom: 10px; padding: 8px 10px;
-    background: rgba(124,106,247,0.07); border-radius: 8px; border-left: 3px solid rgba(124,106,247,0.4); }
-  .card-caption { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 10px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .card-meta { display: flex; gap: 8px; flex-wrap: wrap; }
-  .meta-pill { padding: 3px 9px; border-radius: 20px; font-size: 0.7rem;
-    background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
-  .meta-pill.objective { color: #86efac; background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.2); }
-  .meta-pill.pillar { color: #93c5fd; background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2); }
-  .card-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px;
-    font-size: 0.75rem; font-weight: 600; color: var(--accent2);
-    background: rgba(247,108,168,0.1); border: 1px solid rgba(247,108,168,0.2);
-    border-radius: 20px; padding: 4px 12px; }
-  .card-num { position: absolute; top: 12px; right: 14px; font-size: 0.68rem; font-weight: 700;
-    color: var(--muted); background: var(--surface2); border-radius: 4px; padding: 2px 6px; }
-
-  /* ─── MODAL ─── */
-  .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(8px); z-index: 1000;
-    display: none; align-items: center; justify-content: center; padding: 20px;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 20px; width: 100%; max-width: 720px; max-height: 90vh;
-    overflow-y: auto; padding: 28px;
-    animation: modalIn 0.25s ease;
-  }
-  @keyframes modalIn { from { opacity:0; transform: scale(0.95) translateY(10px); } to { opacity:1; transform: scale(1) translateY(0); } }
-  .modal-close { float: right; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--muted);
-    font-family: inherit; font-size: 0.85rem; transition: all 0.2s; }
-  .modal-close:hover { background: var(--border); color: #fff; }
-  .modal-platform { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; }
-  .modal h2 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: 6px; line-height: 1.3; }
-  .modal-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
-  .modal-section { margin-bottom: 16px; }
-  .modal-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--accent); margin-bottom: 6px; }
-  .modal-value { font-size: 0.88rem; line-height: 1.6; color: var(--text);
-    background: var(--surface2); border-radius: 10px; padding: 10px 14px; border: 1px solid var(--border); }
-  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .modal-hashtags { font-size: 0.82rem; color: #7dd3fc; background: rgba(125,211,252,0.06);
-    border: 1px solid rgba(125,211,252,0.15); border-radius: 10px; padding: 10px 14px; line-height: 1.8; }
-  .status-badge { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
-    background: rgba(6,214,160,0.12); color: #06d6a0; border: 1px solid rgba(6,214,160,0.25); }
-
-  /* ─── TABLE VIEW ─── */
-  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); display: none; }
-  .table-wrap.active { display: block; }
-  .cards-wrap.hidden { display: none; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  th { background: #1a1a2e; color: #fff; font-weight: 600; padding: 12px 14px; text-align: left;
-    position: sticky; top: 0; white-space: nowrap; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  td { padding: 10px 14px; border-top: 1px solid var(--border); vertical-align: top; max-width: 200px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
-  tr:hover td { background: rgba(255,255,255,0.03); }
-  .empty { text-align: center; padding: 60px; color: var(--muted); }
-
-  /* NICHE COLORS */
-  .niche-Casual\ T-Shirts\ \(Kids\) .niche-dot, .n0 { background: var(--niche1); }
-  .niche-Trousers\ \(Kids\ \&\ Men\) .niche-dot, .n1 { background: var(--niche2); }
-  .niche-Pants\ \(Kids\) .niche-dot, .n2 { background: var(--niche3); }
-  .niche-Night\ Suites\ \(Kids\) .niche-dot, .n3 { background: var(--niche4); }
-  .niche-Baby\ Suites .niche-dot, .n4 { background: var(--niche5); }
-  .niche-Girl\ Frocks .niche-dot, .n5 { background: var(--niche6); }
-  .niche-Baby\ Face\ Towel .niche-dot, .n6 { background: var(--niche7); }
-  .niche-Baby\ Bath\ Towel .niche-dot, .n7 { background: var(--niche8); }
-  .niche-Baby\ Hat .niche-dot, .n8 { background: var(--niche9); }
-  .niche-Baby\ Cosmetics .niche-dot, .n9 { background: var(--niche10); }
-  .niche-Boy\ Suites .niche-dot, .n10 { background: var(--niche11); }
-
-  @media (max-width: 600px) {
-    .header h1 { font-size: 1.6rem; }
-    .main, .controls { padding: 16px; }
-    .card-grid { grid-template-columns: 1fr; }
-    .modal-grid { grid-template-columns: 1fr; }
-  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  .header{background:linear-gradient(135deg,#1a0a2e 0%,#0f0f1a 40%,#0a1a2e 100%);padding:40px 32px 32px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 800px 400px at 20% 50%,rgba(124,106,247,0.12) 0%,transparent 70%),radial-gradient(ellipse 600px 300px at 80% 30%,rgba(247,108,168,0.10) 0%,transparent 70%);}
+  .header-inner{position:relative;max-width:1600px;margin:0 auto;}
+  .header h1{font-family:'DM Serif Display',serif;font-size:2.6rem;line-height:1.1;background:linear-gradient(135deg,#fff 0%,#c4b5fd 50%,#f9a8d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .header-sub{color:var(--muted);margin-top:8px;font-size:0.95rem;font-weight:300;}
+  .stats-bar{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;}
+  .stat{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px;}
+  .stat-num{font-size:1.5rem;font-weight:700;color:#fff;}
+  .stat-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+  .ig-num{color:var(--ig);}.fb-num{color:var(--fb);}.wa-num{color:var(--wa);}
+  .controls{padding:20px 32px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+  .controls-inner{max-width:1600px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .search-box{flex:1;min-width:220px;position:relative;}
+  .search-box input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 16px 10px 40px;color:var(--text);font-family:inherit;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+  .search-box input:focus{border-color:var(--accent);}
+  .search-box::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.9rem;}
+  select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-family:inherit;font-size:0.85rem;cursor:pointer;transition:all 0.2s;outline:none;}
+  select:hover,select:focus{border-color:var(--accent);}
+  .count-badge{background:rgba(124,106,247,0.15);border:1px solid rgba(124,106,247,0.3);border-radius:20px;padding:4px 14px;font-size:0.8rem;color:#c4b5fd;margin-left:auto;}
+  .view-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:10px;padding:4px;}
+  .view-tab{padding:7px 16px;border-radius:7px;cursor:pointer;font-size:0.85rem;transition:all 0.2s;border:none;background:transparent;color:var(--muted);font-family:inherit;}
+  .view-tab.active{background:var(--accent);color:#fff;}
+  .main{padding:24px 32px;max-width:1600px;margin:0 auto;}
+  .week-section{margin-bottom:32px;}
+  .week-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:12px 20px;border-radius:12px;border-left:4px solid;}
+  .week-1{border-color:#6c63ff;background:rgba(108,99,255,0.06);}
+  .week-2{border-color:#f72585;background:rgba(247,37,133,0.06);}
+  .week-3{border-color:#4cc9f0;background:rgba(76,201,240,0.06);}
+  .week-4{border-color:#06d6a0;background:rgba(6,214,160,0.06);}
+  .week-5{border-color:#ffd166;background:rgba(255,209,102,0.06);}
+  .week-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;}
+  .week-dates{font-size:0.8rem;color:var(--muted);}
+  .week-count{margin-left:auto;font-size:0.8rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;cursor:pointer;position:relative;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4);border-color:rgba(124,106,247,0.3);}
+  .card-top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;}
+  .niche-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  .card-niche{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);flex:1;}
+  .platform-badge{padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;}
+  .plat-Instagram{background:rgba(225,48,108,0.15);color:var(--ig);border:1px solid rgba(225,48,108,0.25);}
+  .plat-Facebook{background:rgba(24,119,242,0.15);color:var(--fb);border:1px solid rgba(24,119,242,0.25);}
+  .plat-WhatsApp{background:rgba(37,211,102,0.15);color:var(--wa);border:1px solid rgba(37,211,102,0.25);}
+  .post-type-badge{padding:3px 9px;border-radius:20px;font-size:0.7rem;font-weight:600;background:rgba(124,106,247,0.15);color:#c4b5fd;border:1px solid rgba(124,106,247,0.2);}
+  .card-body{padding:0 16px 14px;}
+  .card-date{font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .card-date .day-pill{background:var(--surface2);border-radius:4px;padding:2px 6px;font-size:0.72rem;}
+  .card-time{font-size:0.75rem;color:var(--accent);font-weight:500;}
+  .card-idea{font-weight:600;font-size:0.92rem;color:#fff;line-height:1.4;margin-bottom:8px;}
+  .card-hook{font-size:0.8rem;color:#c4b5fd;font-style:italic;margin-bottom:10px;padding:8px 10px;background:rgba(124,106,247,0.07);border-radius:8px;border-left:3px solid rgba(124,106,247,0.4);}
+  .card-caption{font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .card-meta{display:flex;gap:8px;flex-wrap:wrap;}
+  .meta-pill{padding:3px 9px;border-radius:20px;font-size:0.7rem;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+  .meta-pill.objective{color:#86efac;background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.2);}
+  .meta-pill.pillar{color:#93c5fd;background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.2);}
+  .card-cta{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:0.75rem;font-weight:600;color:var(--accent2);background:rgba(247,108,168,0.1);border:1px solid rgba(247,108,168,0.2);border-radius:20px;padding:4px 12px;}
+  .card-num{position:absolute;top:12px;right:14px;font-size:0.68rem;font-weight:700;color:var(--muted);background:var(--surface2);border-radius:4px;padding:2px 6px;}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:100%;max-width:720px;max-height:90vh;overflow-y:auto;padding:28px;animation:modalIn 0.25s ease;}
+  @keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  .modal-close{float:right;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;color:var(--muted);font-family:inherit;font-size:0.85rem;transition:all 0.2s;}
+  .modal-close:hover{background:var(--border);color:#fff;}
+  .modal h2{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff;margin-bottom:6px;line-height:1.3;}
+  .modal-date{font-size:0.85rem;color:var(--muted);margin-bottom:20px;}
+  .modal-section{margin-bottom:16px;}
+  .modal-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:6px;}
+  .modal-value{font-size:0.88rem;line-height:1.6;color:var(--text);background:var(--surface2);border-radius:10px;padding:10px 14px;border:1px solid var(--border);}
+  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .modal-hashtags{font-size:0.82rem;color:#7dd3fc;background:rgba(125,211,252,0.06);border:1px solid rgba(125,211,252,0.15);border-radius:10px;padding:10px 14px;line-height:1.8;}
+  .status-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;background:rgba(6,214,160,0.12);color:#06d6a0;border:1px solid rgba(6,214,160,0.25);}
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);display:none;}
+  .table-wrap.active{display:block;}
+  table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+  th{background:#1a1a2e;color:#fff;font-weight:600;padding:12px 14px;text-align:left;position:sticky;top:0;white-space:nowrap;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;}
+  td{padding:10px 14px;border-top:1px solid var(--border);vertical-align:top;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);}
+  tr:hover td{background:rgba(255,255,255,0.03);}
+  .empty{text-align:center;padding:60px;color:var(--muted);}
+  @media(max-width:600px){.header h1{font-size:1.6rem;}.main,.controls{padding:16px;}.card-grid{grid-template-columns:1fr;}.modal-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-inner">
     <h1>June 2026 Content Calendar</h1>
-    <p class="header-sub">Kids &amp; Baby Fashion – 10 Niches · 60 Posts · Facebook · Instagram · WhatsApp</p>
+    <p class="header-sub">Kids &amp; Baby Fashion – 12 Niches · 60 Posts · Facebook · Instagram · WhatsApp &nbsp;|&nbsp; Updated Version</p>
     <div class="stats-bar">
       <div class="stat"><span class="stat-num">60</span><span class="stat-label">Total Posts</span></div>
       <div class="stat"><span class="stat-num ig-num" id="s-ig">—</span><span class="stat-label">Instagram</span></div>
@@ -226,17 +110,14 @@
     </div>
   </div>
 </div>
-
 <div class="controls">
   <div class="controls-inner">
     <div class="search-box"><input type="text" id="search" placeholder="Search posts, ideas, captions…"></div>
-    <div class="filter-group">
-      <select id="f-platform"><option value="">All Platforms</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option></select>
-      <select id="f-niche"><option value="">All Niches</option></select>
-      <select id="f-type"><option value="">All Post Types</option><option>Reel</option><option>Carousel</option><option>Post</option></select>
-      <select id="f-week"><option value="">All Weeks</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option><option>Week 5</option></select>
-      <select id="f-objective"><option value="">All Objectives</option><option>Awareness</option><option>Engagement</option><option>Sales</option><option>Trust</option></select>
-    </div>
+    <select id="f-platform"><option value="">All Platforms</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option></select>
+    <select id="f-niche"><option value="">All Niches</option></select>
+    <select id="f-type"><option value="">All Post Types</option><option>Reel</option><option>Carousel</option><option>Post</option></select>
+    <select id="f-week"><option value="">All Weeks</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option><option>Week 5</option></select>
+    <select id="f-objective"><option value="">All Objectives</option><option>Awareness</option><option>Engagement</option><option>Sales</option><option>Trust</option></select>
     <div class="view-tabs">
       <button class="view-tab active" data-view="cards">Cards</button>
       <button class="view-tab" data-view="table">Table</button>
@@ -244,29 +125,20 @@
     <span class="count-badge" id="count-badge">60 posts</span>
   </div>
 </div>
-
 <div class="main">
   <div id="cards-container"></div>
   <div class="table-wrap" id="table-view">
-    <table id="posts-table">
-      <thead><tr>
-        <th>#</th><th>Date</th><th>Day</th><th>Week</th><th>Platform</th><th>Niche</th>
-        <th>Post Type</th><th>Content Pillar</th><th>Objective</th><th>Time</th>
-        <th>Content Idea</th><th>Hook</th><th>CTA</th><th>Status</th>
-      </tr></thead>
-      <tbody id="table-body"></tbody>
-    </table>
+    <table><thead><tr>
+      <th>#</th><th>Date</th><th>Day</th><th>Week</th><th>Platform</th><th>Niche</th>
+      <th>Post Type</th><th>Content Pillar</th><th>Objective</th><th>Time</th>
+      <th>Content Idea</th><th>Hook</th><th>CTA</th><th>Status</th>
+    </tr></thead><tbody id="table-body"></tbody></table>
   </div>
   <div class="empty" id="empty-state" style="display:none">🔍 No posts match your filters</div>
 </div>
-
 <div class="modal-overlay" id="modal-overlay">
-  <div class="modal" id="modal">
-    <button class="modal-close" id="modal-close">✕ Close</button>
-    <div id="modal-content"></div>
-  </div>
+  <div class="modal"><button class="modal-close" id="modal-close">✕ Close</button><div id="modal-content"></div></div>
 </div>
-
 <script>
 const POSTS = [
   {
@@ -296,356 +168,56 @@ const POSTS = [
   },
   {
     "num": 2,
+    "date": "01 Jun 2026",
+    "raw_date": "2026-06-01",
+    "day": "Monday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Educational",
+    "angle": "Ingredient Safety",
+    "objective": "Trust",
+    "idea": "Safe Ingredients Infographic for Baby Cosmetics",
+    "brief": "Clean pastel infographic; ingredient list highlighted",
+    "static_img": "Baby cosmetics safety infographic",
+    "desc": "We ONLY use baby-safe ingredients. Here is what is inside 🌿🍼",
+    "vis_cap": "What is in your babys products? 🌿",
+    "caption": "Transparency matters! 💚 Here are ALL the ingredients in our baby cosmetics – 100% safe 100% gentle 🍼",
+    "cta": "Read More",
+    "hashtags": "#BabyCosmetics #SafeIngredients #OrganicBaby #BabySkincare",
+    "hook": "Would you put this on your baby? Our ingredients say YES 🌿",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Ingredient transparency builds trust"
+  },
+  {
+    "num": 3,
     "date": "02 Jun 2026",
     "raw_date": "2026-06-02",
     "day": "Tuesday",
     "week": "Week 1",
     "platform": "Facebook",
-    "niche": "Casual T-Shirts (Kids)",
+    "niche": "Baby Cosmetics",
     "post_type": "Post",
     "pillar": "Educational",
-    "angle": "Care Tips",
+    "angle": "Baby Skin Care",
     "objective": "Engagement",
-    "idea": "How to Wash Kids Cotton Tees",
-    "brief": "Clean white card infographic with washing icons",
-    "static_img": "Cotton care infographic",
-    "desc": "5 easy tips to keep your kids tees looking brand new",
-    "vis_cap": "Cotton care 101 🧺",
-    "caption": "Keep every tee as fresh as day one! Here are our top 5 washing tips 👇",
-    "cta": "Save this post!",
-    "hashtags": "#CottonCare #KidsFashion #MomTips #ParentingHacks",
-    "hook": "Are you washing your kids tees the right way? 🤔",
+    "idea": "Benefits of Baby Lotion – Why Your Baby Needs It Daily",
+    "brief": "Soft pastel infographic with baby lotion bottle illustration and 5 benefit icons",
+    "static_img": "Baby lotion benefits infographic",
+    "desc": "5 amazing benefits of daily baby lotion for your newborn skin 🍼🤍",
+    "vis_cap": "Daily baby lotion = happy baby skin 🤍",
+    "caption": "Is your baby getting a daily lotion massage? 🍼 Here are 5 reasons why baby lotion is a MUST for your little one every single day! Save this post for later 👇",
+    "cta": "Shop Baby Lotion",
+    "hashtags": "#BabyLotion #BabySkincare #NewbornCare #BabyCare #MomTips",
+    "hook": "Is your baby getting enough moisture? Most moms miss this! 🤍",
     "time": "12:00 PM",
     "status": "Scheduled",
-    "notes": "Educational carousel works well on FB"
-  },
-  {
-    "num": 3,
-    "date": "03 Jun 2026",
-    "raw_date": "2026-06-03",
-    "day": "Wednesday",
-    "week": "Week 1",
-    "platform": "WhatsApp",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Weekend Deal",
-    "objective": "Sales",
-    "idea": "Weekend 15% Off Tees for Boys & Girls",
-    "brief": "Bold red banner with discount badge",
-    "static_img": "Discount banner tee",
-    "desc": "🔥 Weekend Special – 15% OFF all kids tees! Limited time only.",
-    "vis_cap": "Weekend sale starts NOW! 🔥",
-    "caption": "Stock up for summer! 15% OFF kids tees this weekend only. Tap to order 👇",
-    "cta": "Order Now",
-    "hashtags": "#WeekendSale #KidsTees #DiscountAlert #ShopNow",
-    "hook": "Only 48 hours left for this deal!",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "WhatsApp broadcast – keep it short"
+    "notes": "Educational post – high save rate on Facebook"
   },
   {
     "num": 4,
-    "date": "05 Jun 2026",
-    "raw_date": "2026-06-05",
-    "day": "Friday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Boys Collection",
-    "objective": "Awareness",
-    "idea": "Boys Summer Tee Lookbook",
-    "brief": "Styled photos park setting natural light happy boys",
-    "static_img": "Boys tee lookbook",
-    "desc": "Cool casual and comfy – the perfect summer look for boys",
-    "vis_cap": "Summer vibes only ☀️",
-    "caption": "Dress your boy in style this summer! Swipe to see our full boys tee collection →",
-    "cta": "Shop the look ↗",
-    "hashtags": "#BoysFashion #KidsStyle #SummerLook #CasualKids",
-    "hook": "Is your boy summer-ready? 👦☀️",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Carousel gets more reach on IG"
-  },
-  {
-    "num": 5,
-    "date": "07 Jun 2026",
-    "raw_date": "2026-06-07",
-    "day": "Sunday",
-    "week": "Week 1",
-    "platform": "Facebook",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Girls Fun Prints",
-    "objective": "Engagement",
-    "idea": "Girls Printed Tee Unboxing",
-    "brief": "Unboxing video with cute pastel packaging",
-    "static_img": "Girl unboxing tee",
-    "desc": "The cutest unboxing you will see today 🎁",
-    "vis_cap": "Unboxing joy ✨",
-    "caption": "Look at this adorable reaction! Every order packed with love 💕 Shop girls printed tees now!",
-    "cta": "Tag a mom who'd love this!",
-    "hashtags": "#GirlsFashion #Unboxing #KidsTees #CutePrints",
-    "hook": "That unboxing reaction = priceless 😍",
-    "time": "2:00 PM",
-    "status": "Scheduled",
-    "notes": "Reaction-style reels perform well"
-  },
-  {
-    "num": 6,
-    "date": "09 Jun 2026",
-    "raw_date": "2026-06-09",
-    "day": "Tuesday",
-    "week": "Week 2",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Social Proof",
-    "angle": "Customer Review",
-    "objective": "Trust",
-    "idea": "Happy Customer Photo – Kid in tee",
-    "brief": "Bright UGC-style photo with star rating overlay",
-    "static_img": "Customer review photo",
-    "desc": "⭐⭐⭐⭐⭐ My son refuses to wear anything else! – Fatima A.",
-    "vis_cap": "Real moms real love ❤️",
-    "caption": "When a customer says my son refuses to wear anything else – that is the review we live for! 🙌",
-    "cta": "Send us your review!",
-    "hashtags": "#CustomerLove #HappyKids #TeeReview #RealReview",
-    "hook": "This review made our day 💛",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "UGC always boosts trust"
-  },
-  {
-    "num": 7,
-    "date": "11 Jun 2026",
-    "raw_date": "2026-06-11",
-    "day": "Thursday",
-    "week": "Week 2",
-    "platform": "WhatsApp",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Bundle Offer",
-    "objective": "Sales",
-    "idea": "Buy 3 Tees Get 1 Free",
-    "brief": "Clean promo graphic with product images",
-    "static_img": "Bundle deal graphic",
-    "desc": "Buy 3 Get 1 FREE on all kids casual tees! 🎉",
-    "vis_cap": "Bundle & Save! 🎉",
-    "caption": "Stock up for summer! Buy 3 tees get 1 FREE. Tap to order now 👇",
-    "cta": "Order Now",
-    "hashtags": "#BundleDeal #KidsTees #FreeOffer #SummerShopping",
-    "hook": "The deal every mom needs to see 👀",
-    "time": "8:30 AM",
-    "status": "Scheduled",
-    "notes": "WhatsApp exclusive offer"
-  },
-  {
-    "num": 8,
-    "date": "13 Jun 2026",
-    "raw_date": "2026-06-13",
-    "day": "Saturday",
-    "week": "Week 2",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Reel",
-    "pillar": "Behind the Scenes",
-    "angle": "Fabric Quality",
-    "objective": "Trust",
-    "idea": "Fabric softness test video",
-    "brief": "Close-up slow-mo fabric touch ASMR style",
-    "static_img": "Soft fabric close-up",
-    "desc": "The softest cotton you have ever felt 🤍",
-    "vis_cap": "Feel the difference 👐",
-    "caption": "Watch how incredibly soft our kids tees are – your child will never want to take it off! 😄",
-    "cta": "DM to order",
-    "hashtags": "#SoftCotton #QualityKids #FabricTest #KidsTees",
-    "hook": "Can you FEEL how soft this is through the screen? 😮",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Sensory content is trending"
-  },
-  {
-    "num": 9,
-    "date": "15 Jun 2026",
-    "raw_date": "2026-06-15",
-    "day": "Monday",
-    "week": "Week 3",
-    "platform": "Facebook",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Size Guide",
-    "objective": "Engagement",
-    "idea": "Kids Tee Size Chart Post",
-    "brief": "Clean pastel infographic with size chart table",
-    "static_img": "Size guide infographic",
-    "desc": "Not sure which size to order? We have got you covered 📏",
-    "vis_cap": "Find the perfect fit 📏",
-    "caption": "No more size confusion! Save this size guide for your next order 🙌",
-    "cta": "Comment your childs age!",
-    "hashtags": "#SizeGuide #KidsFit #MomHelp #ShopSmart",
-    "hook": "Still guessing your childs size? Stop! 📏",
-    "time": "1:00 PM",
-    "status": "Scheduled",
-    "notes": "High save rate – great for reach"
-  },
-  {
-    "num": 10,
-    "date": "17 Jun 2026",
-    "raw_date": "2026-06-17",
-    "day": "Wednesday",
-    "week": "Week 3",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "New Arrivals",
-    "objective": "Awareness",
-    "idea": "New Batch Announcement – 6 Fresh Designs",
-    "brief": "Bright NEW IN banner; swipe to see 6 new designs",
-    "static_img": "New arrival tees",
-    "desc": "✨ NEW IN – 6 fresh tee designs just dropped! Swipe to see them all",
-    "vis_cap": "New arrivals just landed 🚀",
-    "caption": "Fresh drops alert! 6 brand new tee designs – which one is your fav? Comment below! 👇",
-    "cta": "Shop New Arrivals",
-    "hashtags": "#NewArrival #FreshDrop #KidsTees #JustDropped",
-    "hook": "You have been waiting… NEW TEES ARE HERE! 🚨",
-    "time": "10:30 AM",
-    "status": "Scheduled",
-    "notes": "Drop content always spikes traffic"
-  },
-  {
-    "num": 11,
-    "date": "19 Jun 2026",
-    "raw_date": "2026-06-19",
-    "day": "Friday",
-    "week": "Week 3",
-    "platform": "WhatsApp",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Flash Sale",
-    "objective": "Sales",
-    "idea": "24-Hour Flash Sale on Tees – 20% OFF",
-    "brief": "Countdown timer graphic in red and white",
-    "static_img": "Flash sale timer",
-    "desc": "⚡ FLASH SALE – 20% OFF kids tees for the next 24 hours only!",
-    "vis_cap": "Flash Sale Alert! ⚡",
-    "caption": "24 hours. 20% OFF. Do not miss out! Order now 👇",
-    "cta": "Order before midnight!",
-    "hashtags": "#FlashSale #KidsTees #LimitedOffer #HurryUp",
-    "hook": "20% OFF ends at midnight ⏰",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Urgency drives WhatsApp conversions"
-  },
-  {
-    "num": 12,
-    "date": "21 Jun 2026",
-    "raw_date": "2026-06-21",
-    "day": "Sunday",
-    "week": "Week 3",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Father's Day Special",
-    "objective": "Engagement",
-    "idea": "Father & Son Matching Tee Reel",
-    "brief": "Warm family video; dad and son in matching colors",
-    "static_img": "Father-son matching tees",
-    "desc": "Twinning is winning 👨‍👦 Happy Fathers Day!",
-    "vis_cap": "Father's Day feels ❤️",
-    "caption": "The best Fathers Day gift? Matching with your mini-me! 👨‍👦 Shop our tee collection and twin up! ❤️",
-    "cta": "Gift it today!",
-    "hashtags": "#FathersDay #TwinningOutfits #DadAndSon #KidsTees",
-    "hook": "Dad + Mini = the cutest combo 👨‍👦",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Fathers Day is June 21"
-  },
-  {
-    "num": 13,
-    "date": "23 Jun 2026",
-    "raw_date": "2026-06-23",
-    "day": "Tuesday",
-    "week": "Week 4",
-    "platform": "Facebook",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Engagement",
-    "angle": "Poll",
-    "objective": "Engagement",
-    "idea": "Polls – Stripes vs Graphic Prints",
-    "brief": "Split image showing both styles",
-    "static_img": "Stripes vs prints poll",
-    "desc": "Stripes or Graphic Prints? You decide! 🗳️",
-    "vis_cap": "Vote now! Which is your fav? 🗳️",
-    "caption": "Help us design the NEXT collection! Stripes or Graphic Prints – comment your vote! 👇",
-    "cta": "Vote below",
-    "hashtags": "#KidsFashion #StylePoll #TeeDesign #YouDecide",
-    "hook": "Stripes vs Prints – which side are you on? 🤔",
-    "time": "2:00 PM",
-    "status": "Scheduled",
-    "notes": "Polls drive massive engagement on FB"
-  },
-  {
-    "num": 14,
-    "date": "25 Jun 2026",
-    "raw_date": "2026-06-25",
-    "day": "Thursday",
-    "week": "Week 4",
-    "platform": "Instagram",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Product Showcase",
-    "angle": "Eid Collection Preview",
-    "objective": "Awareness",
-    "idea": "Eid Tee Special Drop Preview",
-    "brief": "Festive gold and green palette Coming Soon overlay",
-    "static_img": "Eid tee preview",
-    "desc": "✨ Something special is coming for Eid ul Adha… stay tuned! 🕌",
-    "vis_cap": "Eid countdown begins 🕌✨",
-    "caption": "A little Eid surprise is on its way 👀 Stay tuned – you won't want to miss this!",
-    "cta": "Turn on notifications!",
-    "hashtags": "#EidFashion #KidsTees #EidCollection #ComingSoon",
-    "hook": "Eid ul Adha is coming… and so is something SPECIAL 🎁",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "Tease 3 days before Eid"
-  },
-  {
-    "num": 15,
-    "date": "28 Jun 2026",
-    "raw_date": "2026-06-28",
-    "day": "Sunday",
-    "week": "Week 4",
-    "platform": "WhatsApp",
-    "niche": "Casual T-Shirts (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Eid Offer",
-    "objective": "Sales",
-    "idea": "Eid Special Tee Offer – 25% OFF",
-    "brief": "Festive banner with crescent moon motif",
-    "static_img": "Eid offer banner",
-    "desc": "🕌 Eid Mubarak! Celebrate with 25% OFF our kids tee collection!",
-    "vis_cap": "Eid Mubarak 🌙✨",
-    "caption": "Eid Mubarak from our family to yours! 🌙 Celebrate in style with 25% OFF all kids tees today only! 🎉",
-    "cta": "Shop Eid Collection",
-    "hashtags": "#EidMubarak #EidSale #KidsTees #EidCollection",
-    "hook": "Eid Mubarak – celebrate in our comfiest tees! 🌙",
-    "time": "8:00 AM",
-    "status": "Scheduled",
-    "notes": "Eid ul Adha approx June 28-29"
-  },
-  {
-    "num": 16,
     "date": "02 Jun 2026",
     "raw_date": "2026-06-02",
     "day": "Tuesday",
@@ -670,29 +242,329 @@ const POSTS = [
     "notes": "Strong family angle works well"
   },
   {
-    "num": 17,
+    "num": 5,
+    "date": "03 Jun 2026",
+    "raw_date": "2026-06-03",
+    "day": "Wednesday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Pants (Kids)",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Summer Pants Collection",
+    "objective": "Awareness",
+    "idea": "Kids Summer Pants Lookbook",
+    "brief": "Bright outdoor photoshoot; kids playing",
+    "static_img": "Kids summer pants outdoor",
+    "desc": "Light breezy & super comfy – kids summer pants are here! ☀️",
+    "vis_cap": "Summer-ready pants ☀️",
+    "caption": "Keep your little one cool and stylish this summer! Swipe through our summer pants collection 👇",
+    "cta": "Shop Now",
+    "hashtags": "#KidsPants #SummerFashion #ChildrenStyle #PakKids",
+    "hook": "Are your kids dressed for summer yet? ☀️",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "Summer content always performs"
+  },
+  {
+    "num": 6,
+    "date": "03 Jun 2026",
+    "raw_date": "2026-06-03",
+    "day": "Wednesday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Boy Suites",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Formal Boy Suites",
+    "objective": "Awareness",
+    "idea": "Boys Formal Suite Collection Intro Carousel",
+    "brief": "Elegant editorial-style product carousel",
+    "static_img": "Boys formal suite carousel",
+    "desc": "Introducing our boys formal suite collection – where little gentlemen are made 👔✨",
+    "vis_cap": "Little gentlemen incoming 👔",
+    "caption": "Every little boy deserves to look extraordinary. Introducing our boys formal suite collection – elegance for every age! ✨",
+    "cta": "Shop Boy Suites",
+    "hashtags": "#BoySuites #KidsFormalWear #LittleGentleman #BoyStyle",
+    "hook": "Raise a little gentleman 👔 Introducing our formal suite collection ✨",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Formal wear shared by grandparents"
+  },
+  {
+    "num": 7,
+    "date": "04 Jun 2026",
+    "raw_date": "2026-06-04",
+    "day": "Thursday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Night Suites (Kids)",
+    "post_type": "Post",
+    "pillar": "Lifestyle",
+    "angle": "Bedtime Routine",
+    "objective": "Engagement",
+    "idea": "Cozy Bedtime Flat-lay",
+    "brief": "Warm soft lighting; night suit with plush toy",
+    "static_img": "Cozy night suit flat-lay",
+    "desc": "Sweet dreams start with the softest pyjamas 🌙💤",
+    "vis_cap": "Sweet dreams begin here 🌙",
+    "caption": "The secret to a good nights sleep? The softest pyjamas! 😴 Shop our kids night suite collection 🌙",
+    "cta": "Shop Sleepwear",
+    "hashtags": "#NightSuit #KidsSleepwear #BedtimeRoutine #SweetDreams",
+    "hook": "What if better sleep started with better pyjamas? 💤",
+    "time": "8:00 PM",
+    "status": "Scheduled",
+    "notes": "Evening posting time = high mum audience"
+  },
+  {
+    "num": 8,
+    "date": "04 Jun 2026",
+    "raw_date": "2026-06-04",
+    "day": "Thursday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Girl Frocks",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Summer Princess",
+    "objective": "Awareness",
+    "idea": "Girls Summer Frock Styling Reel",
+    "brief": "Dreamy outdoor reel; girls in floral frocks spinning",
+    "static_img": "Girls frock outdoor reel",
+    "desc": "Twirl-worthy frocks for your little princess 👗🌸",
+    "vis_cap": "Twirl season is here 👗✨",
+    "caption": "Watch these little princesses twirl in our summer frocks! 🌸 Does not every girl deserve to feel magical? 💕",
+    "cta": "Shop Girls Frocks",
+    "hashtags": "#GirlFrocks #KidsGirlFashion #SummerDress #LittlePrincess",
+    "hook": "Every little girl deserves to twirl 🌸👗",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Twirl content goes VIRAL"
+  },
+  {
+    "num": 9,
+    "date": "05 Jun 2026",
+    "raw_date": "2026-06-05",
+    "day": "Friday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Boys Collection",
+    "objective": "Awareness",
+    "idea": "Boys Summer Tee Lookbook",
+    "brief": "Styled photos park setting natural light happy boys",
+    "static_img": "Boys tee lookbook",
+    "desc": "Cool casual and comfy – the perfect summer look for boys",
+    "vis_cap": "Summer vibes only ☀️",
+    "caption": "Dress your boy in style this summer! Swipe to see our full boys tee collection →",
+    "cta": "Shop the look ↗",
+    "hashtags": "#BoysFashion #KidsStyle #SummerLook #CasualKids",
+    "hook": "Is your boy summer-ready? 👦☀️",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Carousel gets more reach on IG"
+  },
+  {
+    "num": 10,
     "date": "05 Jun 2026",
     "raw_date": "2026-06-05",
     "day": "Friday",
     "week": "Week 1",
     "platform": "Facebook",
-    "niche": "Trousers (Kids & Men)",
+    "niche": "Kids Shorts",
     "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Trouser Care Tips",
-    "objective": "Engagement",
-    "idea": "How to Fold & Store Trousers",
-    "brief": "Step-by-step infographic",
-    "static_img": "Trouser folding tips",
-    "desc": "Keep your trousers crease-free with these 4 tips 👖",
-    "vis_cap": "No more creases! 🙌",
-    "caption": "Save this post! 4 simple tricks to keep your trousers perfectly pressed 👇",
-    "cta": "Save for later!",
-    "hashtags": "#TrouserCare #FashionTips #MensFashion #KidsStyle",
-    "hook": "Are you storing your trousers wrong? 😬",
+    "pillar": "Product Showcase",
+    "angle": "Summer Collection",
+    "objective": "Awareness",
+    "idea": "Kids Summer Shorts Collection – Cool & Comfy for Hot Days",
+    "brief": "Bright outdoor flat-lay of colorful kids shorts in summer setting",
+    "static_img": "Kids summer shorts flat-lay",
+    "desc": "Beat the summer heat in style! 🌞 Our kids summer shorts collection is here – cool comfortable and super cute!",
+    "vis_cap": "Summer shorts for cool kids ☀️",
+    "caption": "Hot summer days call for the coolest shorts! ☀️ Our kids summer shorts collection is here – lightweight comfortable and perfect for playtime! Shop now 👇",
+    "cta": "Shop Kids Shorts",
+    "hashtags": "#KidsShorts #SummerFashion #KidsStyle #CoolKids #SummerKids",
+    "hook": "Is your child dressed for the summer heat? ☀️ Check these out!",
     "time": "3:00 PM",
     "status": "Scheduled",
-    "notes": "How-to content gets saves + shares"
+    "notes": "Summer product launch – high seasonal demand"
+  },
+  {
+    "num": 11,
+    "date": "05 Jun 2026",
+    "raw_date": "2026-06-05",
+    "day": "Friday",
+    "week": "Week 1",
+    "platform": "Facebook",
+    "niche": "Baby Cosmetics",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Full Range Introduction",
+    "objective": "Awareness",
+    "idea": "Baby Cosmetics Full Range Carousel – All Products",
+    "brief": "Clean white product flat-lay carousel",
+    "static_img": "Baby cosmetics range flat-lay",
+    "desc": "Swipe to discover our complete baby cosmetics range – gentle safe & effective 🍼✨",
+    "vis_cap": "Your complete baby care range 🍼",
+    "caption": "Everything your baby needs all in one place! Swipe to explore our full baby cosmetics range 💚",
+    "cta": "Shop the Range",
+    "hashtags": "#BabyCosmetics #BabyCare #BabyRange #NewbornEssentials",
+    "hook": "Your baby deserves the BEST – swipe to see our full range 🍼",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Carousel = product discovery"
+  },
+  {
+    "num": 12,
+    "date": "06 Jun 2026",
+    "raw_date": "2026-06-06",
+    "day": "Saturday",
+    "week": "Week 1",
+    "platform": "WhatsApp",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Weekend Deal",
+    "objective": "Sales",
+    "idea": "Weekend 15% Off Tees for Boys & Girls",
+    "brief": "Bold red banner with discount badge",
+    "static_img": "Discount banner tee",
+    "desc": "🔥 Weekend Special – 15% OFF all kids tees! Limited time only.",
+    "vis_cap": "Weekend sale starts NOW! 🔥",
+    "caption": "Stock up for summer! 15% OFF kids tees this weekend only. Tap to order 👇",
+    "cta": "Order Now",
+    "hashtags": "#WeekendSale #KidsTees #DiscountAlert #ShopNow",
+    "hook": "Only 48 hours left for this deal!",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Weekend post – Saturday is best for WhatsApp sales broadcasts"
+  },
+  {
+    "num": 13,
+    "date": "06 Jun 2026",
+    "raw_date": "2026-06-06",
+    "day": "Saturday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Baby Suites",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Newborn Gift",
+    "objective": "Awareness",
+    "idea": "Baby Suite Gift Set Reveal",
+    "brief": "Soft pastel flat-lay; suite with gift box",
+    "static_img": "Baby suite gift flat-lay",
+    "desc": "The sweetest little outfit for the sweetest little humans 🍼👶",
+    "vis_cap": "Baby perfection 🍼",
+    "caption": "Introducing our adorable baby suite collection – perfect for newborns and baby shower gifts! 🎁 Shop now 👶",
+    "cta": "Shop Baby Collection",
+    "hashtags": "#BabySuites #NewbornFashion #BabyShowerGift #BabyStyle",
+    "hook": "Looking for the PERFECT baby gift? Look no further 🎁",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "Baby content = massive organic reach"
+  },
+  {
+    "num": 14,
+    "date": "06 Jun 2026",
+    "raw_date": "2026-06-06",
+    "day": "Saturday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Baby Face Towel",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Softness Feature",
+    "objective": "Awareness",
+    "idea": "Baby Face Towel Close-up Macro Shot",
+    "brief": "Ultra soft macro photo of towel texture",
+    "static_img": "Baby face towel macro",
+    "desc": "Ultra-soft ultra-gentle 🤍 Made for the most delicate skin",
+    "vis_cap": "Gentle on every little face 🤍",
+    "caption": "Introducing our baby face towels – 100% organic cotton ultra-soft for the most sensitive skin 🍼",
+    "cta": "Shop Baby Care",
+    "hashtags": "#BabyFaceTowel #BabyCare #OrganicCotton #GentleSkin",
+    "hook": "Is your babys towel gentle ENOUGH for their delicate skin? 🤍",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Softness angle resonates with mothers"
+  },
+  {
+    "num": 15,
+    "date": "07 Jun 2026",
+    "raw_date": "2026-06-07",
+    "day": "Sunday",
+    "week": "Week 1",
+    "platform": "Facebook",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Boys Fun Prints",
+    "objective": "Engagement",
+    "idea": "Boys Printed Tee Unboxing Reel",
+    "brief": "Unboxing video with cool bold packaging for boys printed tees",
+    "static_img": "Boy unboxing printed tee",
+    "desc": "The coolest unboxing you will see today! Boys printed tees just arrived 🎁",
+    "vis_cap": "Unboxing boys printed tees 🎁🔥",
+    "caption": "Look at this amazing reaction! Every order packed with love 💪 Shop boys printed tees now – fresh designs just landed!",
+    "cta": "Tag a mom who'd love this!",
+    "hashtags": "#BoysFashion #Unboxing #KidsTees #CoolPrints #BoyStyle",
+    "hook": "That unboxing reaction = PRICELESS 😍🔥",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "notes": "Boys reaction-style reels perform very well"
+  },
+  {
+    "num": 16,
+    "date": "07 Jun 2026",
+    "raw_date": "2026-06-07",
+    "day": "Sunday",
+    "week": "Week 1",
+    "platform": "Instagram",
+    "niche": "Baby Hat",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Sun Protection",
+    "objective": "Awareness",
+    "idea": "Baby Hat Summer Sun Protection Photo",
+    "brief": "Outdoor baby photo with cute hat in sunlight",
+    "static_img": "Baby in sun hat",
+    "desc": "Protect that precious little head from the summer sun ☀️👒",
+    "vis_cap": "Summer baby protection ☀️",
+    "caption": "Summer is here and so are our adorable baby sun hats! ☀️ Protect your little one in style 👒",
+    "cta": "Shop Baby Hats",
+    "hashtags": "#BabyHat #SunProtection #SummerBaby #BabyFashion",
+    "hook": "Is your baby protected from the summer sun? ☀️",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "Sun safety + fashion angle"
+  },
+  {
+    "num": 17,
+    "date": "07 Jun 2026",
+    "raw_date": "2026-06-07",
+    "day": "Sunday",
+    "week": "Week 1",
+    "platform": "Facebook",
+    "niche": "Boy Suites",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Formal Occasions",
+    "objective": "Awareness",
+    "idea": "Boys Formal Suites – Perfect for Every Special Occasion",
+    "brief": "Elegant editorial flat-lay of boys formal suite with bow tie pocket square and dress shoes props",
+    "static_img": "Boys formal suite editorial flat-lay",
+    "desc": "For every special moment in your little gentlemans life 👔✨ Our formal boys suites are perfect for any occasion!",
+    "vis_cap": "Dressed for every special occasion 👔✨",
+    "caption": "Every little gentleman needs a perfect formal suite for lifes special moments! 👔✨ Birthdays family events gatherings – our boys formal suites are crafted to make your child look absolutely extraordinary! Shop now 👇",
+    "cta": "Shop Formal Suites",
+    "hashtags": "#BoySuites #FormalKids #KidsFashion #LittleGentleman #SpecialOccasion",
+    "hook": "Every special moment deserves the perfect outfit 👔✨ Is your little gentleman ready?",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "notes": "Formal occasion angle – no school event needed"
   },
   {
     "num": 18,
@@ -721,456 +593,56 @@ const POSTS = [
   },
   {
     "num": 19,
-    "date": "10 Jun 2026",
-    "raw_date": "2026-06-10",
-    "day": "Wednesday",
-    "week": "Week 2",
-    "platform": "WhatsApp",
-    "niche": "Trousers (Kids & Men)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Family Bundle",
-    "objective": "Sales",
-    "idea": "Father & Son Trouser Bundle",
-    "brief": "Warm matching product image",
-    "static_img": "Family bundle graphic",
-    "desc": "👨‍👦 Father & Son Trouser Bundle – match with your mini me!",
-    "vis_cap": "Match with your mini! 👨‍👦",
-    "caption": "NEW Father-Son Trouser Bundle! Look sharp together 👔👖 Order now before stock runs out!",
-    "cta": "Order Now",
-    "hashtags": "#FatherSon #FamilyBundle #MatchingOutfits #Trousers",
-    "hook": "Dad + Son = the most stylish duo in town 👨‍👦",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Fathers Day period – great timing"
-  },
-  {
-    "num": 20,
-    "date": "14 Jun 2026",
-    "raw_date": "2026-06-14",
-    "day": "Sunday",
-    "week": "Week 2",
-    "platform": "Instagram",
-    "niche": "Trousers (Kids & Men)",
-    "post_type": "Post",
-    "pillar": "Product Showcase",
-    "angle": "Men's Formal Trousers",
-    "objective": "Awareness",
-    "idea": "Mens Formal Trouser Collection",
-    "brief": "Flat-lay with watch and belt accessories",
-    "static_img": "Mens formal trousers flat-lay",
-    "desc": "Sharp. Polished. Professional. 👔 Our mens formal trouser range has arrived.",
-    "vis_cap": "Sharp & polished 👔",
-    "caption": "Look your best every day. Our premium formal trousers are now available – perfect fit guaranteed!",
-    "cta": "Shop Mens Collection",
-    "hashtags": "#MensFashion #FormalTrousers #PakistanMens #OfficeLook",
-    "hook": "Walk into every room like you own it 👔",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Separate content angle for men"
-  },
-  {
-    "num": 21,
-    "date": "18 Jun 2026",
-    "raw_date": "2026-06-18",
-    "day": "Thursday",
-    "week": "Week 3",
-    "platform": "Facebook",
-    "niche": "Trousers (Kids & Men)",
-    "post_type": "Carousel",
-    "pillar": "Social Proof",
-    "angle": "Customer Reviews",
-    "objective": "Trust",
-    "idea": "Customer Reviews for Trousers – 5-Star Ratings",
-    "brief": "Review card designs with star ratings",
-    "static_img": "Trouser review cards",
-    "desc": "⭐⭐⭐⭐⭐ Customers are loving our trousers! See what they're saying",
-    "vis_cap": "Real customers real reviews ⭐",
-    "caption": "The reviews are in – and they are amazing! 😍 Swipe to see what our customers say about our trousers 👖",
-    "cta": "Leave your review!",
-    "hashtags": "#CustomerReview #TrouserFit #HappyCustomers #Trusted",
-    "hook": "Would you trust 500+ happy customers? We would 😉",
-    "time": "2:00 PM",
-    "status": "Scheduled",
-    "notes": "Social proof carousel = trust builder"
-  },
-  {
-    "num": 22,
-    "date": "22 Jun 2026",
-    "raw_date": "2026-06-22",
-    "day": "Monday",
-    "week": "Week 4",
-    "platform": "Instagram",
-    "niche": "Trousers (Kids & Men)",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Eid Styling",
-    "objective": "Engagement",
-    "idea": "Eid Trouser Outfit Reel",
-    "brief": "Festive styling video; kids and men in Eid outfits",
-    "static_img": "Eid outfit reel",
-    "desc": "Eid Mubarak! Dressed for the occasion in our best trousers 🕌✨",
-    "vis_cap": "Eid-ready looks 🕌",
-    "caption": "Get Eid-ready with our stunning trouser collection! 🌙 Swipe to shop the look 👆",
-    "cta": "Shop Eid Collection",
-    "hashtags": "#EidOutfit #EidStyle #Trousers #EidFashion",
-    "hook": "Your Eid outfit is just a tap away 🛍️🌙",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "Eid prep content – high seasonal relevance"
-  },
-  {
-    "num": 23,
-    "date": "27 Jun 2026",
-    "raw_date": "2026-06-27",
-    "day": "Saturday",
-    "week": "Week 4",
-    "platform": "WhatsApp",
-    "niche": "Trousers (Kids & Men)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Eid Flash Sale",
-    "objective": "Sales",
-    "idea": "Eid Sale – Trousers 20% OFF",
-    "brief": "Bold festive promo banner",
-    "static_img": "Eid sale banner trousers",
-    "desc": "🌙 EID SALE – 20% OFF all trousers! Kids & mens. Today only!",
-    "vis_cap": "Eid Sale is LIVE 🎉",
-    "caption": "Eid Mubarak! 🌙 Celebrate with savings – 20% OFF all trousers! Kids & mens. Order now!",
-    "cta": "Order Today",
-    "hashtags": "#EidSale #TrouserSale #EidMubarak #ShopNow",
-    "hook": "EID SALE IS LIVE! Do not scroll past this 👀",
-    "time": "8:30 AM",
-    "status": "Scheduled",
-    "notes": "Eid ul Adha sale blast"
-  },
-  {
-    "num": 24,
-    "date": "03 Jun 2026",
-    "raw_date": "2026-06-03",
-    "day": "Wednesday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Pants (Kids)",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Summer Pants Collection",
-    "objective": "Awareness",
-    "idea": "Kids Summer Pants Lookbook",
-    "brief": "Bright outdoor photoshoot; kids playing",
-    "static_img": "Kids summer pants outdoor",
-    "desc": "Light breezy & super comfy – kids summer pants are here! ☀️",
-    "vis_cap": "Summer-ready pants ☀️",
-    "caption": "Keep your little one cool and stylish this summer! Swipe through our summer pants collection 👇",
-    "cta": "Shop Now",
-    "hashtags": "#KidsPants #SummerFashion #ChildrenStyle #PakKids",
-    "hook": "Are your kids dressed for summer yet? ☀️",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "Summer content always performs"
-  },
-  {
-    "num": 25,
     "date": "08 Jun 2026",
     "raw_date": "2026-06-08",
     "day": "Monday",
     "week": "Week 2",
     "platform": "Facebook",
-    "niche": "Pants (Kids)",
+    "niche": "Boy Suites",
     "post_type": "Post",
     "pillar": "Educational",
-    "angle": "Pants vs Trousers",
+    "angle": "Styling Guide",
     "objective": "Engagement",
-    "idea": "Pants vs Trousers – What's the Difference?",
-    "brief": "Clean educational infographic",
-    "static_img": "Pants vs trousers infographic",
-    "desc": "Pants vs Trousers – do you know the difference? 🤔",
-    "vis_cap": "Do you know the difference? 🤔",
-    "caption": "Pants or Trousers – many parents get confused! Here's a quick guide 📖 Share with a friend who needs this!",
-    "cta": "Share this post!",
-    "hashtags": "#FashionFacts #KidsStyle #ParentingTips #DidYouKnow",
-    "hook": "Pants vs Trousers: most people get this wrong! 😮",
+    "idea": "How to Pick the Right Kids Suite – Complete Buying Guide",
+    "brief": "Clean infographic showing 4 tips for choosing the right kids suite – fabric size occasion fit",
+    "static_img": "Kids suite buying guide infographic",
+    "desc": "4 things to check before buying a kids suite 👔 Save this guide!",
+    "vis_cap": "Your complete kids suite buying guide 👔",
+    "caption": "Before buying your childs next suite – read this! 👔 4 important things to check to make sure you get the perfect fit every time! Save this post 👇",
+    "cta": "Save this post!",
+    "hashtags": "#KidsSuites #BuyingGuide #KidsFashion #BoySuites #ParentTips",
+    "hook": "Are you buying your kids suite the right way? Most parents miss these 4 things! 👔",
     "time": "1:00 PM",
     "status": "Scheduled",
-    "notes": "Educational content = organic shares"
+    "notes": "Buying guide = very high save rate"
   },
   {
-    "num": 26,
-    "date": "12 Jun 2026",
-    "raw_date": "2026-06-12",
-    "day": "Friday",
-    "week": "Week 2",
-    "platform": "WhatsApp",
-    "niche": "Pants (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Weekend Offer",
-    "objective": "Sales",
-    "idea": "Weekend Pants Deal – Buy 2 Get 1 Free",
-    "brief": "Clean deal graphic with product images",
-    "static_img": "Weekend deal graphic",
-    "desc": "👖 BUY 2 GET 1 FREE on kids pants this weekend only!",
-    "vis_cap": "Weekend Deal Alert! 🎉",
-    "caption": "Stock up on comfy pants for your little ones! Buy 2 Get 1 FREE this weekend only 👇",
-    "cta": "Order Now",
-    "hashtags": "#KidsPants #BundleDeal #WeekendSale #ShopNow",
-    "hook": "Buy 2 get 1 FREE – the offer every parent needs 👖",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Weekend offer for WhatsApp broadcast"
-  },
-  {
-    "num": 27,
-    "date": "18 Jun 2026",
-    "raw_date": "2026-06-18",
-    "day": "Thursday",
-    "week": "Week 3",
-    "platform": "Instagram",
-    "niche": "Pants (Kids)",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Active Kids",
-    "objective": "Engagement",
-    "idea": "Active Kids in Cotton Pants Reel",
-    "brief": "High energy kids running jumping playing in pants",
-    "static_img": "Active kids reel",
-    "desc": "Your active little one deserves pants that keep up! 🏃",
-    "vis_cap": "Keep up with your little champ 🏃",
-    "caption": "Watch how our cotton pants handle even the most energetic kids! 😄 Built tough feels soft 💪",
-    "cta": "Shop Active Collection",
-    "hashtags": "#ActiveKids #KidsPants #CottonComfort #PlayTime",
-    "hook": "These kids NEVER stop – but our pants do! 💪",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "High energy reel = strong engagement"
-  },
-  {
-    "num": 28,
-    "date": "25 Jun 2026",
-    "raw_date": "2026-06-25",
-    "day": "Thursday",
-    "week": "Week 4",
-    "platform": "Facebook",
-    "niche": "Pants (Kids)",
-    "post_type": "Post",
-    "pillar": "Product Showcase",
-    "angle": "Back to School Prep",
-    "objective": "Awareness",
-    "idea": "Back to School Pants Collection",
-    "brief": "School-themed design; backpack props",
-    "static_img": "Back to school pants",
-    "desc": "Back to school prep starts NOW! 📚 Get your child the comfiest school pants!",
-    "vis_cap": "Back to school ready 📚",
-    "caption": "School is coming! Stock up on durable comfortable pants for your little scholar 📚👖",
-    "cta": "Shop School Range",
-    "hashtags": "#BackToSchool #KidsPants #SchoolReady #ParentLife",
-    "hook": "School starts soon – is your childs wardrobe ready? 📚",
-    "time": "2:00 PM",
-    "status": "Scheduled",
-    "notes": "Back to school angle for late June"
-  },
-  {
-    "num": 29,
-    "date": "04 Jun 2026",
-    "raw_date": "2026-06-04",
-    "day": "Thursday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Night Suites (Kids)",
-    "post_type": "Post",
-    "pillar": "Lifestyle",
-    "angle": "Bedtime Routine",
-    "objective": "Engagement",
-    "idea": "Cozy Bedtime Flat-lay",
-    "brief": "Warm soft lighting; night suit with plush toy",
-    "static_img": "Cozy night suit flat-lay",
-    "desc": "Sweet dreams start with the softest pyjamas 🌙💤",
-    "vis_cap": "Sweet dreams begin here 🌙",
-    "caption": "The secret to a good nights sleep? The softest pyjamas! 😴 Shop our kids night suite collection 🌙",
-    "cta": "Shop Sleepwear",
-    "hashtags": "#NightSuit #KidsSleepwear #BedtimeRoutine #SweetDreams",
-    "hook": "What if better sleep started with better pyjamas? 💤",
-    "time": "8:00 PM",
-    "status": "Scheduled",
-    "notes": "Evening posting time = high mum audience"
-  },
-  {
-    "num": 30,
-    "date": "10 Jun 2026",
-    "raw_date": "2026-06-10",
-    "day": "Wednesday",
-    "week": "Week 2",
-    "platform": "Facebook",
-    "niche": "Night Suites (Kids)",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Night Suite Designs",
-    "objective": "Awareness",
-    "idea": "5 Night Suite Designs Revealed",
-    "brief": "Bright product photos each design on separate slide",
-    "static_img": "Night suit carousel",
-    "desc": "Swipe to see our 5 adorable night suite designs – which one would your child pick? 😍",
-    "vis_cap": "5 dreamy designs 😍",
-    "caption": "NEW NIGHT SUITES ARE HERE! Swipe through 5 super cute designs – which one is your childs fav? Comment below! 👇",
-    "cta": "Order Your Fav",
-    "hashtags": "#NightSuites #KidsSleepwear #PyjamaCute #SleepStyle",
-    "hook": "5 new designs just dropped – swipe to see them! 😍",
-    "time": "7:00 PM",
-    "status": "Scheduled",
-    "notes": "Carousel works well for product variety"
-  },
-  {
-    "num": 31,
-    "date": "16 Jun 2026",
-    "raw_date": "2026-06-16",
+    "num": 20,
+    "date": "09 Jun 2026",
+    "raw_date": "2026-06-09",
     "day": "Tuesday",
-    "week": "Week 3",
-    "platform": "WhatsApp",
-    "niche": "Night Suites (Kids)",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Bundle Deal",
-    "objective": "Sales",
-    "idea": "Night Suit Bundle – 2 for 1",
-    "brief": "Cozy product graphic with moon motif",
-    "static_img": "Night suit bundle graphic",
-    "desc": "🌙 2 Night Suites for the price of 1! Limited stock – order now!",
-    "vis_cap": "2 for 1 Night Suit Deal 🌙",
-    "caption": "The deal you did not know you needed! Get 2 kids night suites for the price of 1 🌙 Stock is LIMITED!",
-    "cta": "Order Now",
-    "hashtags": "#NightSuit #BundleDeal #KidsSleepwear #LimitedOffer",
-    "hook": "2 for the price of 1 – this won't last long! 🌙",
-    "time": "8:30 PM",
-    "status": "Scheduled",
-    "notes": "Late evening WhatsApp = parent audience"
-  },
-  {
-    "num": 32,
-    "date": "20 Jun 2026",
-    "raw_date": "2026-06-20",
-    "day": "Saturday",
-    "week": "Week 3",
+    "week": "Week 2",
     "platform": "Instagram",
-    "niche": "Night Suites (Kids)",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Nighttime Routine",
-    "objective": "Engagement",
-    "idea": "Bedtime Routine Reel – Getting Ready for Bed",
-    "brief": "Cute reel of child getting ready for bed in night suit",
-    "static_img": "Bedtime routine reel",
-    "desc": "The cutest bedtime routine you will ever see 🌙",
-    "vis_cap": "The most adorable bedtime ever 🥰",
-    "caption": "When bedtime looks this cute even kids do not mind! 😄 Shop our cozy night suites 🌙",
-    "cta": "Shop Sleepwear",
-    "hashtags": "#BedtimeRoutine #KidsSleepwear #NightSuit #CuteKids",
-    "hook": "Is your kids bedtime THIS cute? 😍",
-    "time": "9:00 PM",
-    "status": "Scheduled",
-    "notes": "Routine content = highly relatable for parents"
-  },
-  {
-    "num": 33,
-    "date": "27 Jun 2026",
-    "raw_date": "2026-06-27",
-    "day": "Saturday",
-    "week": "Week 4",
-    "platform": "Facebook",
-    "niche": "Night Suites (Kids)",
-    "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Sleep Tips",
-    "objective": "Engagement",
-    "idea": "5 Tips for Better Kids Sleep",
-    "brief": "Infographic with moon and star icons",
-    "static_img": "Sleep tips infographic",
-    "desc": "5 expert tips for better kids sleep 😴 Save this for tonight!",
-    "vis_cap": "Help your child sleep better tonight 😴",
-    "caption": "EVERY parent needs these 5 sleep tips! Save this post and try them tonight 🌙👇",
-    "cta": "Save this post!",
-    "hashtags": "#SleepTips #BetterSleep #ParentingHacks #KidsSleep",
-    "hook": "Is your child not sleeping well? Try these 5 tips 💤",
-    "time": "7:00 PM",
-    "status": "Scheduled",
-    "notes": "Educational = saves + organic reach"
-  },
-  {
-    "num": 34,
-    "date": "06 Jun 2026",
-    "raw_date": "2026-06-06",
-    "day": "Saturday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Baby Suites",
+    "niche": "Casual T-Shirts (Kids)",
     "post_type": "Post",
     "pillar": "Product Showcase",
-    "angle": "Newborn Gift",
+    "angle": "New Collection Drop",
     "objective": "Awareness",
-    "idea": "Baby Suite Gift Set Reveal",
-    "brief": "Soft pastel flat-lay; suite with gift box",
-    "static_img": "Baby suite gift flat-lay",
-    "desc": "The sweetest little outfit for the sweetest little humans 🍼👶",
-    "vis_cap": "Baby perfection 🍼",
-    "caption": "Introducing our adorable baby suite collection – perfect for newborns and baby shower gifts! 🎁 Shop now 👶",
-    "cta": "Shop Baby Collection",
-    "hashtags": "#BabySuites #NewbornFashion #BabyShowerGift #BabyStyle",
-    "hook": "Looking for the PERFECT baby gift? Look no further 🎁",
+    "idea": "New Kids T-Shirt Collection Drop – Fresh Designs Revealed",
+    "brief": "Bright flat-lay of new tee designs on colourful background with NEW badge",
+    "static_img": "New tee collection flat-lay",
+    "desc": "✨ NEW collection just dropped! Fresh designs for boys and girls – limited stock available!",
+    "vis_cap": "New collection is HERE ✨🚀",
+    "caption": "NEW kids t-shirt collection just landed! 😍 Fresh prints fresh colors – your little one needs these! Tap to shop before they sell out! 👇",
+    "cta": "Shop New Collection",
+    "hashtags": "#NewCollection #KidsTees #FreshDrop #NewArrivals #KidsFashion",
+    "hook": "NEW collection just dropped – and it is STUNNING! 😍",
     "time": "10:00 AM",
     "status": "Scheduled",
-    "notes": "Baby content = massive organic reach"
+    "notes": "New drop content always spikes reach"
   },
   {
-    "num": 35,
-    "date": "20 Jun 2026",
-    "raw_date": "2026-06-20",
-    "day": "Saturday",
-    "week": "Week 3",
-    "platform": "WhatsApp",
-    "niche": "Baby Suites",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Baby Gift Offer",
-    "objective": "Sales",
-    "idea": "Baby Suite Special Offer with Free Gift Wrap",
-    "brief": "Cute baby-themed promotional graphic",
-    "static_img": "Baby suite promo graphic",
-    "desc": "🎁 NEW Baby Suites in Stock! Perfect gift for newborns – order now & get FREE gift wrap! 🎀",
-    "vis_cap": "Free gift wrap on baby suites! 🎀",
-    "caption": "NEW baby suites just arrived! 🍼 Every order comes with FREE gift wrapping – perfect for baby showers! 🎁",
-    "cta": "Order Now",
-    "hashtags": "#BabySuites #BabyShower #FreeGiftwrap #NewbornGift",
-    "hook": "FREE gift wrap on every baby suite order! 🎀",
-    "time": "9:30 AM",
-    "status": "Scheduled",
-    "notes": "Gift angle drives conversions"
-  },
-  {
-    "num": 36,
-    "date": "04 Jun 2026",
-    "raw_date": "2026-06-04",
-    "day": "Thursday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Girl Frocks",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Summer Princess",
-    "objective": "Awareness",
-    "idea": "Girls Summer Frock Styling Reel",
-    "brief": "Dreamy outdoor reel; girls in floral frocks spinning",
-    "static_img": "Girls frock outdoor reel",
-    "desc": "Twirl-worthy frocks for your little princess 👗🌸",
-    "vis_cap": "Twirl season is here 👗✨",
-    "caption": "Watch these little princesses twirl in our summer frocks! 🌸 Does not every girl deserve to feel magical? 💕",
-    "cta": "Shop Girls Frocks",
-    "hashtags": "#GirlFrocks #KidsGirlFashion #SummerDress #LittlePrincess",
-    "hook": "Every little girl deserves to twirl 🌸👗",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Twirl content goes VIRAL"
-  },
-  {
-    "num": 37,
+    "num": 21,
     "date": "09 Jun 2026",
     "raw_date": "2026-06-09",
     "day": "Tuesday",
@@ -1195,157 +667,57 @@ const POSTS = [
     "notes": "Carousel + new drop = reach spike"
   },
   {
-    "num": 38,
-    "date": "14 Jun 2026",
-    "raw_date": "2026-06-14",
-    "day": "Sunday",
+    "num": 22,
+    "date": "10 Jun 2026",
+    "raw_date": "2026-06-10",
+    "day": "Wednesday",
     "week": "Week 2",
     "platform": "WhatsApp",
-    "niche": "Girl Frocks",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Frock Sale",
-    "objective": "Sales",
-    "idea": "Girls Frock Weekend Sale – 20% OFF",
-    "brief": "Bright cheerful sale banner",
-    "static_img": "Frock sale banner",
-    "desc": "🌸 Girls Frocks SALE – 20% OFF this weekend! Sizes 2-14 available!",
-    "vis_cap": "Frock sale this weekend! 🌸",
-    "caption": "Your little girl deserves to look fabulous! 💕 20% OFF all frocks this weekend – sizes 2-14 available! 👗",
-    "cta": "Shop Now",
-    "hashtags": "#GirlFrocks #WeekendSale #KidsGirlFashion #FrockSale",
-    "hook": "20% OFF on the prettiest frocks – this weekend only! 🌸",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Weekend sale = high WhatsApp open rates"
-  },
-  {
-    "num": 39,
-    "date": "19 Jun 2026",
-    "raw_date": "2026-06-19",
-    "day": "Friday",
-    "week": "Week 3",
-    "platform": "Instagram",
-    "niche": "Girl Frocks",
-    "post_type": "Post",
-    "pillar": "Social Proof",
-    "angle": "Customer Photo",
-    "objective": "Trust",
-    "idea": "Customer Daughter Photo in Frock",
-    "brief": "Bright UGC photo with heart overlay",
-    "static_img": "Customer photo frock",
-    "desc": "My daughter REFUSED to take it off! – Sana M. ⭐⭐⭐⭐⭐",
-    "vis_cap": "Real moms. Real results. 💕",
-    "caption": "When your daughter refuses to change because she loves her frock TOO much 😂💕 We call that a WIN! 🏆",
-    "cta": "Send us your photos!",
-    "hashtags": "#CustomerLove #GirlFashion #FrockLove #HappyKids",
-    "hook": "She refused to take it off – best review ever! 💕",
-    "time": "10:30 AM",
-    "status": "Scheduled",
-    "notes": "UGC content = trust + authenticity"
-  },
-  {
-    "num": 40,
-    "date": "26 Jun 2026",
-    "raw_date": "2026-06-26",
-    "day": "Friday",
-    "week": "Week 4",
-    "platform": "Facebook",
-    "niche": "Girl Frocks",
-    "post_type": "Post",
-    "pillar": "Lifestyle",
-    "angle": "Eid Girls Look",
-    "objective": "Engagement",
-    "idea": "Eid Girl Frock Special Collection",
-    "brief": "Festive frocks in gold and white palette",
-    "static_img": "Eid frock special",
-    "desc": "✨ Eid special frocks for your little princess – make her Eid extra magical! 🌙🌸",
-    "vis_cap": "Make her Eid extra special 🌙✨",
-    "caption": "This Eid let your little princess shine in our most magical frocks yet! ✨ Shop the Eid special collection 🌸",
-    "cta": "Shop Eid Frocks",
-    "hashtags": "#EidFashion #GirlFrocks #EidStyle #LittlePrincess",
-    "hook": "Every little princess deserves to sparkle this Eid ✨🌙",
-    "time": "12:00 PM",
-    "status": "Scheduled",
-    "notes": "Eid content – post 2-3 days before"
-  },
-  {
-    "num": 41,
-    "date": "06 Jun 2026",
-    "raw_date": "2026-06-06",
-    "day": "Saturday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Baby Face Towel",
+    "niche": "Boy Suites",
     "post_type": "Post",
     "pillar": "Product Showcase",
-    "angle": "Softness Feature",
+    "angle": "Premium Quality",
     "objective": "Awareness",
-    "idea": "Baby Face Towel Close-up Macro Shot",
-    "brief": "Ultra soft macro photo of towel texture",
-    "static_img": "Baby face towel macro",
-    "desc": "Ultra-soft ultra-gentle 🤍 Made for the most delicate skin",
-    "vis_cap": "Gentle on every little face 🤍",
-    "caption": "Introducing our baby face towels – 100% organic cotton ultra-soft for the most sensitive skin 🍼",
-    "cta": "Shop Baby Care",
-    "hashtags": "#BabyFaceTowel #BabyCare #OrganicCotton #GentleSkin",
-    "hook": "Is your babys towel gentle ENOUGH for their delicate skin? 🤍",
+    "idea": "Kids Boy Suites – Premium Quality Fabric Close-Up",
+    "brief": "Close-up macro shot of boys suite fabric showing texture and quality stitching",
+    "static_img": "Boys suite fabric quality close-up",
+    "desc": "Premium quality you can see and feel 👔✨ Our boys suites are crafted for perfection!",
+    "vis_cap": "Premium quality boys suites 👔✨",
+    "caption": "Quality that speaks for itself! 👔 Our boys suites are made with premium fabric – soft comfortable and built to last. Your little gentleman deserves the best! ✨",
+    "cta": "Shop Boys Suites",
+    "hashtags": "#BoySuites #PremiumKids #KidsQuality #LittleGentleman #KidsFashion",
+    "hook": "Can you see the quality difference? Our boys suites are on another level 👔✨",
     "time": "9:00 AM",
     "status": "Scheduled",
-    "notes": "Softness angle resonates with mothers"
+    "notes": "Quality showcase builds trust and justifies price"
   },
   {
-    "num": 42,
-    "date": "13 Jun 2026",
-    "raw_date": "2026-06-13",
-    "day": "Saturday",
+    "num": 23,
+    "date": "10 Jun 2026",
+    "raw_date": "2026-06-10",
+    "day": "Wednesday",
     "week": "Week 2",
     "platform": "Facebook",
-    "niche": "Baby Face Towel",
-    "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Baby Skin Care",
-    "objective": "Engagement",
-    "idea": "Why Organic Towels Matter for Babies",
-    "brief": "Pastel infographic with baby care icons",
-    "static_img": "Baby skincare infographic",
-    "desc": "5 reasons why your baby NEEDS an organic face towel 👶🌿",
-    "vis_cap": "Protect your babys skin 🌿",
-    "caption": "Baby skin is 5x more sensitive than adult skin! 😮 Here is why organic cotton face towels are a MUST 👇",
-    "cta": "Save this post!",
-    "hashtags": "#BabySkin #OrganicBaby #BabyCare #NewMomTips",
-    "hook": "Did you know baby skin is 5x more sensitive? 😮",
-    "time": "11:00 AM",
+    "niche": "Night Suites (Kids)",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Night Suite Designs",
+    "objective": "Awareness",
+    "idea": "5 Night Suite Designs Revealed",
+    "brief": "Bright product photos each design on separate slide",
+    "static_img": "Night suit carousel",
+    "desc": "Swipe to see our 5 adorable night suite designs – which one would your child pick? 😍",
+    "vis_cap": "5 dreamy designs 😍",
+    "caption": "NEW NIGHT SUITES ARE HERE! Swipe through 5 super cute designs – which one is your childs fav? Comment below! 👇",
+    "cta": "Order Your Fav",
+    "hashtags": "#NightSuites #KidsSleepwear #PyjamaCute #SleepStyle",
+    "hook": "5 new designs just dropped – swipe to see them! 😍",
+    "time": "7:00 PM",
     "status": "Scheduled",
-    "notes": "Educational = new mum audience"
+    "notes": "Carousel works well for product variety"
   },
   {
-    "num": 43,
-    "date": "22 Jun 2026",
-    "raw_date": "2026-06-22",
-    "day": "Monday",
-    "week": "Week 4",
-    "platform": "WhatsApp",
-    "niche": "Baby Face Towel",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Baby Bundle",
-    "objective": "Sales",
-    "idea": "Baby Face Towel 3-Pack Offer",
-    "brief": "Clean product bundle image",
-    "static_img": "Baby towel bundle promo",
-    "desc": "🍼 3-Pack Baby Face Towels – now available! Soft gentle & affordable. Order today!",
-    "vis_cap": "3-Pack deal for baby essentials! 🍼",
-    "caption": "Baby essentials made easy! 🤍 Get our 3-pack organic face towels – gentle on skin easy on budget 👶",
-    "cta": "Order Now",
-    "hashtags": "#BabyTowels #BabyEssentials #BabyBundle #OrganicBaby",
-    "hook": "The most essential item for every new mum 🍼✨",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Bundle offer = higher AOV"
-  },
-  {
-    "num": 44,
+    "num": 24,
     "date": "10 Jun 2026",
     "raw_date": "2026-06-10",
     "day": "Wednesday",
@@ -1370,332 +742,7 @@ const POSTS = [
     "notes": "Cute product content performs well organically"
   },
   {
-    "num": 45,
-    "date": "20 Jun 2026",
-    "raw_date": "2026-06-20",
-    "day": "Saturday",
-    "week": "Week 3",
-    "platform": "Facebook",
-    "niche": "Baby Bath Towel",
-    "post_type": "Post",
-    "pillar": "Social Proof",
-    "angle": "Customer Baby Photo",
-    "objective": "Trust",
-    "idea": "Customer Baby in Hooded Bath Towel Photo",
-    "brief": "Adorable UGC customer baby photo",
-    "static_img": "Baby in hooded towel photo",
-    "desc": "My baby LOVES bath time now! ⭐⭐⭐⭐⭐ – Mariam K. 🛁💙",
-    "vis_cap": "The review that warmed our hearts 🥰",
-    "caption": "This little one LOVES bath time now! 💙 Our hooded towels are making bath time the highlight of the day 🛁",
-    "cta": "Share Your Baby Photo!",
-    "hashtags": "#CustomerLove #BabyBathTime #HoodedTowel #HappyBaby",
-    "hook": "This photo will make your heart melt 🥰",
-    "time": "1:00 PM",
-    "status": "Scheduled",
-    "notes": "Baby photos get MASSIVE organic reach"
-  },
-  {
-    "num": 46,
-    "date": "07 Jun 2026",
-    "raw_date": "2026-06-07",
-    "day": "Sunday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Baby Hat",
-    "post_type": "Post",
-    "pillar": "Product Showcase",
-    "angle": "Sun Protection",
-    "objective": "Awareness",
-    "idea": "Baby Hat Summer Sun Protection Photo",
-    "brief": "Outdoor baby photo with cute hat in sunlight",
-    "static_img": "Baby in sun hat",
-    "desc": "Protect that precious little head from the summer sun ☀️👒",
-    "vis_cap": "Summer baby protection ☀️",
-    "caption": "Summer is here and so are our adorable baby sun hats! ☀️ Protect your little one in style 👒",
-    "cta": "Shop Baby Hats",
-    "hashtags": "#BabyHat #SunProtection #SummerBaby #BabyFashion",
-    "hook": "Is your baby protected from the summer sun? ☀️",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "Sun safety + fashion angle"
-  },
-  {
-    "num": 47,
-    "date": "16 Jun 2026",
-    "raw_date": "2026-06-16",
-    "day": "Tuesday",
-    "week": "Week 3",
-    "platform": "Facebook",
-    "niche": "Baby Hat",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Hat Designs",
-    "objective": "Awareness",
-    "idea": "5 Baby Hat Designs Carousel",
-    "brief": "Colorful product carousel",
-    "static_img": "Baby hat designs carousel",
-    "desc": "5 adorable baby hat designs – which one is made for your little one? 🥰",
-    "vis_cap": "Find the perfect hat for your baby! 🥰",
-    "caption": "5 designs endless cuteness! 😍 Swipe to find the perfect hat for your baby 👶",
-    "cta": "Order Your Fav",
-    "hashtags": "#BabyHats #BabyFashion #CuteBabyGear #NewbornStyle",
-    "hook": "Which baby hat just stole your heart? 💕",
-    "time": "12:00 PM",
-    "status": "Scheduled",
-    "notes": "Carousel = multiple products shown effectively"
-  },
-  {
-    "num": 48,
-    "date": "24 Jun 2026",
-    "raw_date": "2026-06-24",
-    "day": "Wednesday",
-    "week": "Week 4",
-    "platform": "WhatsApp",
-    "niche": "Baby Hat",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Hat Bundle Deal",
-    "objective": "Sales",
-    "idea": "Baby Hat 2-Pack Offer",
-    "brief": "Simple product promo with bright background",
-    "static_img": "Baby hat 2-pack promo",
-    "desc": "👒 Baby Hat 2-Pack – protect & style your little one! Limited stock – order now!",
-    "vis_cap": "2-Pack baby hat deal! 👒",
-    "caption": "Protect your baby AND look adorable doing it! 👒 Get our 2-pack baby hats – perfect value! 🎀",
-    "cta": "Order Now",
-    "hashtags": "#BabyHat #BundleDeal #BabyEssentials #SummerBaby",
-    "hook": "2 hats = 2x the cuteness 👒💕",
-    "time": "9:30 AM",
-    "status": "Scheduled",
-    "notes": "Bundle always improves order value"
-  },
-  {
-    "num": 49,
-    "date": "01 Jun 2026",
-    "raw_date": "2026-06-01",
-    "day": "Monday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Baby Cosmetics",
-    "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Ingredient Safety",
-    "objective": "Trust",
-    "idea": "Safe Ingredients Infographic for Baby Cosmetics",
-    "brief": "Clean pastel infographic; ingredient list highlighted",
-    "static_img": "Baby cosmetics safety infographic",
-    "desc": "We ONLY use baby-safe ingredients. Here is what is inside 🌿🍼",
-    "vis_cap": "What is in your babys products? 🌿",
-    "caption": "Transparency matters! 💚 Here are ALL the ingredients in our baby cosmetics – 100% safe 100% gentle 🍼",
-    "cta": "Read More",
-    "hashtags": "#BabyCosmetics #SafeIngredients #OrganicBaby #BabySkincare",
-    "hook": "Would you put this on your baby? Our ingredients say YES 🌿",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Ingredient transparency builds trust"
-  },
-  {
-    "num": 50,
-    "date": "05 Jun 2026",
-    "raw_date": "2026-06-05",
-    "day": "Friday",
-    "week": "Week 1",
-    "platform": "Facebook",
-    "niche": "Baby Cosmetics",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Full Range Introduction",
-    "objective": "Awareness",
-    "idea": "Baby Cosmetics Full Range Carousel – All Products",
-    "brief": "Clean white product flat-lay carousel",
-    "static_img": "Baby cosmetics range flat-lay",
-    "desc": "Swipe to discover our complete baby cosmetics range – gentle safe & effective 🍼✨",
-    "vis_cap": "Your complete baby care range 🍼",
-    "caption": "Everything your baby needs all in one place! Swipe to explore our full baby cosmetics range 💚",
-    "cta": "Shop the Range",
-    "hashtags": "#BabyCosmetics #BabyCare #BabyRange #NewbornEssentials",
-    "hook": "Your baby deserves the BEST – swipe to see our full range 🍼",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Carousel = product discovery"
-  },
-  {
-    "num": 51,
-    "date": "11 Jun 2026",
-    "raw_date": "2026-06-11",
-    "day": "Thursday",
-    "week": "Week 2",
-    "platform": "Instagram",
-    "niche": "Baby Cosmetics",
-    "post_type": "Reel",
-    "pillar": "Lifestyle",
-    "angle": "Baby Massage Routine",
-    "objective": "Engagement",
-    "idea": "Baby Massage Oil Routine Reel",
-    "brief": "Gentle warm reel of baby massage routine",
-    "static_img": "Baby massage routine reel",
-    "desc": "The sweetest little massage routine 🥰 Our baby oil makes it even better!",
-    "vis_cap": "Bonding moments 💛",
-    "caption": "Baby massage = bonding time + better sleep! 🥰 Our gentle baby oil makes the perfect massage even better 💛 Watch how!",
-    "cta": "Shop Baby Oil",
-    "hashtags": "#BabyMassage #BondingTime #BabyOil #NewMomTips",
-    "hook": "Want to bond with your baby AND help them sleep? Try this 😴💛",
-    "time": "10:00 AM",
-    "status": "Scheduled",
-    "notes": "Parenting tip content = high saves"
-  },
-  {
-    "num": 52,
-    "date": "15 Jun 2026",
-    "raw_date": "2026-06-15",
-    "day": "Monday",
-    "week": "Week 3",
-    "platform": "WhatsApp",
-    "niche": "Baby Cosmetics",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Starter Bundle",
-    "objective": "Sales",
-    "idea": "Baby Cosmetics Starter Kit Bundle",
-    "brief": "Clean bundle promo image; products grouped together",
-    "static_img": "Baby starter kit promo",
-    "desc": "🍼 NEW Baby Cosmetics Starter Kit – everything you need in one bundle! Order today!",
-    "vis_cap": "The starter kit every new mum needs! 🍼",
-    "caption": "New baby? New mum? We have got you covered! 🤍 Our Baby Cosmetics Starter Kit has EVERYTHING you need – at a special bundle price! 🎁",
-    "cta": "Order Now",
-    "hashtags": "#BabyKit #BabyCosmetics #NewMumEssentials #BabyBundle",
-    "hook": "Everything a new mum needs – in ONE kit 🍼🎁",
-    "time": "8:30 AM",
-    "status": "Scheduled",
-    "notes": "New mum angle = very targeted"
-  },
-  {
-    "num": 53,
-    "date": "19 Jun 2026",
-    "raw_date": "2026-06-19",
-    "day": "Friday",
-    "week": "Week 3",
-    "platform": "Instagram",
-    "niche": "Baby Cosmetics",
-    "post_type": "Post",
-    "pillar": "Social Proof",
-    "angle": "Dermatologist Approved",
-    "objective": "Trust",
-    "idea": "Dermatologist Approved Badge Post for Baby Cosmetics",
-    "brief": "Clean professional graphic; dermatologist badge + product",
-    "static_img": "Derm approved badge graphic",
-    "desc": "✅ Dermatologist Tested & Approved for Baby Skin 🏥 Your baby is in safe hands.",
-    "vis_cap": "Certified safe for your little one ✅",
-    "caption": "Your peace of mind matters to us. 💚 Our baby cosmetics are dermatologist tested and approved for the most sensitive baby skin 🍼",
-    "cta": "Shop With Confidence",
-    "hashtags": "#DermatologistApproved #BabyCosmetics #SafeBaby #TrustedBrand",
-    "hook": "Would you trust your babys skin to just ANYONE? Here is our proof ✅",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Trust signals = conversion booster"
-  },
-  {
-    "num": 54,
-    "date": "23 Jun 2026",
-    "raw_date": "2026-06-23",
-    "day": "Tuesday",
-    "week": "Week 4",
-    "platform": "Facebook",
-    "niche": "Baby Cosmetics",
-    "post_type": "Post",
-    "pillar": "Educational",
-    "angle": "Baby Skincare Routine",
-    "objective": "Engagement",
-    "idea": "Baby Morning Skincare 4-Step Routine Guide",
-    "brief": "Step-by-step infographic; morning routine 4 steps",
-    "static_img": "Baby routine infographic",
-    "desc": "Your complete baby morning skincare routine 🌅 Save this for tomorrow!",
-    "vis_cap": "Morning routine made easy 🌅",
-    "caption": "Every new mum needs this! 💚 A complete 4-step baby morning skincare routine – save this post for tomorrow morning 🌅",
-    "cta": "Save this post!",
-    "hashtags": "#BabyRoutine #BabySkincare #NewMomTips #MorningRoutine",
-    "hook": "Are you doing your babys skincare routine correctly? 🌅",
-    "time": "12:00 PM",
-    "status": "Scheduled",
-    "notes": "High save rate = organic reach boost"
-  },
-  {
-    "num": 55,
-    "date": "28 Jun 2026",
-    "raw_date": "2026-06-28",
-    "day": "Sunday",
-    "week": "Week 4",
-    "platform": "WhatsApp",
-    "niche": "Baby Cosmetics",
-    "post_type": "Post",
-    "pillar": "Promotion",
-    "angle": "Eid Baby Gift",
-    "objective": "Sales",
-    "idea": "Eid Baby Cosmetics Gift Set with Free Wrap",
-    "brief": "Festive packaging with crescent moon and stars",
-    "static_img": "Eid baby gift set promo",
-    "desc": "🌙 EID SPECIAL – Baby Cosmetics Gift Set with FREE premium gift wrap! Perfect Eid gift!",
-    "vis_cap": "The perfect Eid gift for new babies 🌙🎁",
-    "caption": "Eid Mubarak! 🌙 Give the gift of gentle baby care this Eid! Our baby cosmetics gift set comes with FREE premium gift wrapping 🎁✨",
-    "cta": "Order Your Eid Gift",
-    "hashtags": "#EidGift #BabyCosmetics #EidMubarak #BabyShower",
-    "hook": "The most thoughtful Eid gift for a new baby 🌙🎁",
-    "time": "9:00 AM",
-    "status": "Scheduled",
-    "notes": "Eid season = gift-buying spike"
-  },
-  {
-    "num": 56,
-    "date": "03 Jun 2026",
-    "raw_date": "2026-06-03",
-    "day": "Wednesday",
-    "week": "Week 1",
-    "platform": "Instagram",
-    "niche": "Boy Suites",
-    "post_type": "Carousel",
-    "pillar": "Product Showcase",
-    "angle": "Formal Boy Suites",
-    "objective": "Awareness",
-    "idea": "Boys Formal Suite Collection Intro Carousel",
-    "brief": "Elegant editorial-style product carousel",
-    "static_img": "Boys formal suite carousel",
-    "desc": "Introducing our boys formal suite collection – where little gentlemen are made 👔✨",
-    "vis_cap": "Little gentlemen incoming 👔",
-    "caption": "Every little boy deserves to look extraordinary. Introducing our boys formal suite collection – elegance for every age! ✨",
-    "cta": "Shop Boy Suites",
-    "hashtags": "#BoySuites #KidsFormalWear #LittleGentleman #BoyStyle",
-    "hook": "Raise a little gentleman 👔 Introducing our formal suite collection ✨",
-    "time": "11:00 AM",
-    "status": "Scheduled",
-    "notes": "Formal wear shared by grandparents"
-  },
-  {
-    "num": 57,
-    "date": "07 Jun 2026",
-    "raw_date": "2026-06-07",
-    "day": "Sunday",
-    "week": "Week 1",
-    "platform": "Facebook",
-    "niche": "Boy Suites",
-    "post_type": "Post",
-    "pillar": "Lifestyle",
-    "angle": "School Events",
-    "objective": "Engagement",
-    "idea": "Boy Suite for School Events & Functions",
-    "brief": "Smart casual styled photo; school backdrop",
-    "static_img": "Boy suite school photo",
-    "desc": "School event coming up? We have the perfect suite for your boy! 🏫👔",
-    "vis_cap": "Look sharp for every occasion 🏫",
-    "caption": "School function family event or special occasion – our boys suites have got your little one covered! 👔 Shop now 🎓",
-    "cta": "Shop for Events",
-    "hashtags": "#BoySuites #SchoolFashion #KidsFormalWear #SmartKids",
-    "hook": "School event? Your boy needs to look SHARP 👔🏫",
-    "time": "2:00 PM",
-    "status": "Scheduled",
-    "notes": "Event-driven content = timely relevance"
-  },
-  {
-    "num": 58,
+    "num": 25,
     "date": "10 Jun 2026",
     "raw_date": "2026-06-10",
     "day": "Wednesday",
@@ -1720,7 +767,132 @@ const POSTS = [
     "notes": "Before/after = most shared reel format"
   },
   {
-    "num": 59,
+    "num": 26,
+    "date": "11 Jun 2026",
+    "raw_date": "2026-06-11",
+    "day": "Thursday",
+    "week": "Week 2",
+    "platform": "WhatsApp",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Bundle Offer",
+    "objective": "Sales",
+    "idea": "Buy 3 Tees Get 1 Free",
+    "brief": "Clean promo graphic with product images",
+    "static_img": "Bundle deal graphic",
+    "desc": "Buy 3 Get 1 FREE on all kids casual tees! 🎉",
+    "vis_cap": "Bundle & Save! 🎉",
+    "caption": "Stock up for summer! Buy 3 tees get 1 FREE. Tap to order now 👇",
+    "cta": "Order Now",
+    "hashtags": "#BundleDeal #KidsTees #FreeOffer #SummerShopping",
+    "hook": "The deal every mom needs to see 👀",
+    "time": "8:30 AM",
+    "status": "Scheduled",
+    "notes": "WhatsApp exclusive offer"
+  },
+  {
+    "num": 27,
+    "date": "11 Jun 2026",
+    "raw_date": "2026-06-11",
+    "day": "Thursday",
+    "week": "Week 2",
+    "platform": "Instagram",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Baby Powder Benefits",
+    "objective": "Awareness",
+    "idea": "Baby Powder – Why Every Baby Needs It After Every Bath",
+    "brief": "Soft pastel flat-lay with baby powder bottle cotton balls and gentle props on white background",
+    "static_img": "Baby powder flat-lay product shot",
+    "desc": "🌸 Baby powder after every bath = happy fresh comfortable baby! Here is why it matters 🍼",
+    "vis_cap": "Fresh and happy with baby powder 🌸🍼",
+    "caption": "Bath time is not complete without baby powder! 🌸 Our gentle baby powder keeps your little one fresh comfortable and rash-free all day long. 100% safe for the most sensitive skin 🍼 Shop now 👇",
+    "cta": "Shop Baby Powder",
+    "hashtags": "#BabyPowder #BabyCare #BabyEssentials #NewbornCare #BabySkincare",
+    "hook": "Is your baby fresh and comfortable after every bath? This is the secret! 🌸",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "Baby powder is a daily essential – strong awareness post"
+  },
+  {
+    "num": 28,
+    "date": "12 Jun 2026",
+    "raw_date": "2026-06-12",
+    "day": "Friday",
+    "week": "Week 2",
+    "platform": "WhatsApp",
+    "niche": "Pants (Kids)",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Weekend Offer",
+    "objective": "Sales",
+    "idea": "Weekend Pants Deal – Buy 2 Get 1 Free",
+    "brief": "Clean deal graphic with product images",
+    "static_img": "Weekend deal graphic",
+    "desc": "👖 BUY 2 GET 1 FREE on kids pants this weekend only!",
+    "vis_cap": "Weekend Deal Alert! 🎉",
+    "caption": "Stock up on comfy pants for your little ones! Buy 2 Get 1 FREE this weekend only 👇",
+    "cta": "Order Now",
+    "hashtags": "#KidsPants #BundleDeal #WeekendSale #ShopNow",
+    "hook": "Buy 2 get 1 FREE – the offer every parent needs 👖",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Weekend offer for WhatsApp broadcast"
+  },
+  {
+    "num": 29,
+    "date": "13 Jun 2026",
+    "raw_date": "2026-06-13",
+    "day": "Saturday",
+    "week": "Week 2",
+    "platform": "Instagram",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Reel",
+    "pillar": "Behind the Scenes",
+    "angle": "Fabric Quality",
+    "objective": "Trust",
+    "idea": "Fabric softness test video",
+    "brief": "Close-up slow-mo fabric touch ASMR style",
+    "static_img": "Soft fabric close-up",
+    "desc": "The softest cotton you have ever felt 🤍",
+    "vis_cap": "Feel the difference 👐",
+    "caption": "Watch how incredibly soft our kids tees are – your child will never want to take it off! 😄",
+    "cta": "DM to order",
+    "hashtags": "#SoftCotton #QualityKids #FabricTest #KidsTees",
+    "hook": "Can you FEEL how soft this is through the screen? 😮",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Sensory content is trending"
+  },
+  {
+    "num": 30,
+    "date": "13 Jun 2026",
+    "raw_date": "2026-06-13",
+    "day": "Saturday",
+    "week": "Week 2",
+    "platform": "Facebook",
+    "niche": "Baby Face Towel",
+    "post_type": "Post",
+    "pillar": "Educational",
+    "angle": "Baby Skin Care",
+    "objective": "Engagement",
+    "idea": "Why Organic Towels Matter for Babies",
+    "brief": "Pastel infographic with baby care icons",
+    "static_img": "Baby skincare infographic",
+    "desc": "5 reasons why your baby NEEDS an organic face towel 👶🌿",
+    "vis_cap": "Protect your babys skin 🌿",
+    "caption": "Baby skin is 5x more sensitive than adult skin! 😮 Here is why organic cotton face towels are a MUST 👇",
+    "cta": "Save this post!",
+    "hashtags": "#BabySkin #OrganicBaby #BabyCare #NewMomTips",
+    "hook": "Did you know baby skin is 5x more sensitive? 😮",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Educational = new mum audience"
+  },
+  {
+    "num": 31,
     "date": "13 Jun 2026",
     "raw_date": "2026-06-13",
     "day": "Saturday",
@@ -1745,7 +917,157 @@ const POSTS = [
     "notes": "Scarcity + weekend = high conversion"
   },
   {
-    "num": 60,
+    "num": 32,
+    "date": "14 Jun 2026",
+    "raw_date": "2026-06-14",
+    "day": "Sunday",
+    "week": "Week 2",
+    "platform": "Instagram",
+    "niche": "Trousers (Kids & Men)",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Men's Formal Trousers",
+    "objective": "Awareness",
+    "idea": "Mens Formal Trouser Collection",
+    "brief": "Flat-lay with watch and belt accessories",
+    "static_img": "Mens formal trousers flat-lay",
+    "desc": "Sharp. Polished. Professional. 👔 Our mens formal trouser range has arrived.",
+    "vis_cap": "Sharp & polished 👔",
+    "caption": "Look your best every day. Our premium formal trousers are now available – perfect fit guaranteed!",
+    "cta": "Shop Mens Collection",
+    "hashtags": "#MensFashion #FormalTrousers #PakistanMens #OfficeLook",
+    "hook": "Walk into every room like you own it 👔",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Separate content angle for men"
+  },
+  {
+    "num": 33,
+    "date": "14 Jun 2026",
+    "raw_date": "2026-06-14",
+    "day": "Sunday",
+    "week": "Week 2",
+    "platform": "WhatsApp",
+    "niche": "Girl Frocks",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Frock Sale",
+    "objective": "Sales",
+    "idea": "Girls Frock Weekend Sale – 20% OFF",
+    "brief": "Bright cheerful sale banner",
+    "static_img": "Frock sale banner",
+    "desc": "🌸 Girls Frocks SALE – 20% OFF this weekend! Sizes 2-14 available!",
+    "vis_cap": "Frock sale this weekend! 🌸",
+    "caption": "Your little girl deserves to look fabulous! 💕 20% OFF all frocks this weekend – sizes 2-14 available! 👗",
+    "cta": "Shop Now",
+    "hashtags": "#GirlFrocks #WeekendSale #KidsGirlFashion #FrockSale",
+    "hook": "20% OFF on the prettiest frocks – this weekend only! 🌸",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Weekend sale = high WhatsApp open rates"
+  },
+  {
+    "num": 34,
+    "date": "15 Jun 2026",
+    "raw_date": "2026-06-15",
+    "day": "Monday",
+    "week": "Week 3",
+    "platform": "Facebook",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Post",
+    "pillar": "Educational",
+    "angle": "Size Guide",
+    "objective": "Engagement",
+    "idea": "Kids Tee Size Chart Post",
+    "brief": "Clean pastel infographic with size chart table",
+    "static_img": "Size guide infographic",
+    "desc": "Not sure which size to order? We have got you covered 📏",
+    "vis_cap": "Find the perfect fit 📏",
+    "caption": "No more size confusion! Save this size guide for your next order 🙌",
+    "cta": "Comment your childs age!",
+    "hashtags": "#SizeGuide #KidsFit #MomHelp #ShopSmart",
+    "hook": "Still guessing your childs size? Stop! 📏",
+    "time": "1:00 PM",
+    "status": "Scheduled",
+    "notes": "High save rate – great for reach"
+  },
+  {
+    "num": 35,
+    "date": "15 Jun 2026",
+    "raw_date": "2026-06-15",
+    "day": "Monday",
+    "week": "Week 3",
+    "platform": "WhatsApp",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Starter Bundle",
+    "objective": "Sales",
+    "idea": "Baby Cosmetics Starter Kit Bundle",
+    "brief": "Clean bundle promo image; products grouped together",
+    "static_img": "Baby starter kit promo",
+    "desc": "🍼 NEW Baby Cosmetics Starter Kit – everything you need in one bundle! Order today!",
+    "vis_cap": "The starter kit every new mum needs! 🍼",
+    "caption": "New baby? New mum? We have got you covered! 🤍 Our Baby Cosmetics Starter Kit has EVERYTHING you need – at a special bundle price! 🎁",
+    "cta": "Order Now",
+    "hashtags": "#BabyKit #BabyCosmetics #NewMumEssentials #BabyBundle",
+    "hook": "Everything a new mum needs – in ONE kit 🍼🎁",
+    "time": "8:30 AM",
+    "status": "Scheduled",
+    "notes": "New mum angle = very targeted"
+  },
+  {
+    "num": 36,
+    "date": "16 Jun 2026",
+    "raw_date": "2026-06-16",
+    "day": "Tuesday",
+    "week": "Week 3",
+    "platform": "WhatsApp",
+    "niche": "Mens Shorts",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Bundle Deal",
+    "objective": "Sales",
+    "idea": "Mens Shorts Bundle – Buy 2 Get 1 Free Deal",
+    "brief": "Bold summer-themed promotional banner with mens shorts images and bundle badge",
+    "static_img": "Mens shorts bundle deal banner",
+    "desc": "🔥 BUY 2 GET 1 FREE on all mens shorts! Limited stock – order now!",
+    "vis_cap": "Mens Shorts – Buy 2 Get 1 FREE! 🔥",
+    "caption": "The deal every man needs this summer! 🔥 Buy 2 mens shorts and get 1 ABSOLUTELY FREE! Cool comfortable and stylish – order now before stock runs out! 👇",
+    "cta": "Order Now",
+    "hashtags": "#MensShorts #BundleDeal #SummerFashion #MensFashion #FreeOffer",
+    "hook": "Buy 2 mens shorts GET 1 FREE – summer deal you cannot miss! 🔥",
+    "time": "8:30 PM",
+    "status": "Scheduled",
+    "notes": "Bundle deal drives high conversions on WhatsApp"
+  },
+  {
+    "num": 37,
+    "date": "16 Jun 2026",
+    "raw_date": "2026-06-16",
+    "day": "Tuesday",
+    "week": "Week 3",
+    "platform": "Facebook",
+    "niche": "Baby Hat",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "Hat Designs",
+    "objective": "Awareness",
+    "idea": "5 Baby Hat Designs Carousel",
+    "brief": "Colorful product carousel",
+    "static_img": "Baby hat designs carousel",
+    "desc": "5 adorable baby hat designs – which one is made for your little one? 🥰",
+    "vis_cap": "Find the perfect hat for your baby! 🥰",
+    "caption": "5 designs endless cuteness! 😍 Swipe to find the perfect hat for your baby 👶",
+    "cta": "Order Your Fav",
+    "hashtags": "#BabyHats #BabyFashion #CuteBabyGear #NewbornStyle",
+    "hook": "Which baby hat just stole your heart? 💕",
+    "time": "12:00 PM",
+    "status": "Scheduled",
+    "notes": "Carousel = multiple products shown effectively"
+  },
+  {
+    "num": 38,
     "date": "16 Jun 2026",
     "raw_date": "2026-06-16",
     "day": "Tuesday",
@@ -1753,179 +1075,666 @@ const POSTS = [
     "platform": "Instagram",
     "niche": "Boy Suites",
     "post_type": "Post",
-    "pillar": "Social Proof",
-    "angle": "Graduation Photo",
-    "objective": "Trust",
-    "idea": "Customer Boy in Suite – Graduation Day Photo",
-    "brief": "Adorable UGC styled graduation photo",
-    "static_img": "Boy graduation suite photo",
-    "desc": "He was the best dressed at graduation! ⭐⭐⭐⭐⭐ – Zara K.",
-    "vis_cap": "Graduation goals 🎓",
-    "caption": "The proudest mum! 🥹 He was the best dressed at the whole graduation ceremony! – and we agree! 🎓👔",
-    "cta": "Share Your Moment!",
-    "hashtags": "#Graduation #BoySuites #ProudMum #LittleGentleman",
-    "hook": "This graduation photo will make you tear up 🥹👔",
+    "pillar": "Product Showcase",
+    "angle": "Premium Design",
+    "objective": "Awareness",
+    "idea": "Boys Premium Suite – Detailed Design & Quality Showcase",
+    "brief": "Close-up detail shots of boys suite – buttons stitching collar fabric – on elegant dark background",
+    "static_img": "Boys suite detail quality shots",
+    "desc": "Every stitch tells a story of quality 👔✨ Our premium boys suites are in a class of their own!",
+    "vis_cap": "Premium quality in every detail 👔✨",
+    "caption": "The details make ALL the difference! 👔 Look at the quality in every stitch every button every seam of our premium boys suites. This is what sets us apart! ✨ Shop now and feel the difference 👇",
+    "cta": "Shop Premium Suites",
+    "hashtags": "#BoySuites #PremiumQuality #KidsFashion #LittleGentleman #QualityKids",
+    "hook": "Look at this quality up close – this is what premium really looks like! 👔✨",
     "time": "11:00 AM",
     "status": "Scheduled",
-    "notes": "Milestone content = emotional reach"
+    "notes": "Quality detail shots build brand credibility"
+  },
+  {
+    "num": 39,
+    "date": "17 Jun 2026",
+    "raw_date": "2026-06-17",
+    "day": "Wednesday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Carousel",
+    "pillar": "Product Showcase",
+    "angle": "New Arrivals",
+    "objective": "Awareness",
+    "idea": "New Batch Announcement – 6 Fresh Designs",
+    "brief": "Bright NEW IN banner; swipe to see 6 new designs",
+    "static_img": "New arrival tees",
+    "desc": "✨ NEW IN – 6 fresh tee designs just dropped! Swipe to see them all",
+    "vis_cap": "New arrivals just landed 🚀",
+    "caption": "Fresh drops alert! 6 brand new tee designs – which one is your fav? Comment below! 👇",
+    "cta": "Shop New Arrivals",
+    "hashtags": "#NewArrival #FreshDrop #KidsTees #JustDropped",
+    "hook": "You have been waiting… NEW TEES ARE HERE! 🚨",
+    "time": "10:30 AM",
+    "status": "Scheduled",
+    "notes": "Drop content always spikes traffic"
+  },
+  {
+    "num": 40,
+    "date": "18 Jun 2026",
+    "raw_date": "2026-06-18",
+    "day": "Thursday",
+    "week": "Week 3",
+    "platform": "Facebook",
+    "niche": "Trousers (Kids & Men)",
+    "post_type": "Post",
+    "pillar": "Educational",
+    "angle": "Size Guide",
+    "objective": "Engagement",
+    "idea": "Trouser Size Guide – Find the Perfect Fit for Kids & Men",
+    "brief": "Clean pastel infographic with size chart for kids and mens trousers side by side",
+    "static_img": "Trouser size guide infographic",
+    "desc": "Never order the wrong size again! 📏 Complete trouser size guide for kids and men",
+    "vis_cap": "Find your perfect trouser size 📏",
+    "caption": "Confused about which size to order? 📏 Save this trouser size guide and never get it wrong again! Works for both kids and men 👖 Drop your questions below 👇",
+    "cta": "Save this post!",
+    "hashtags": "#SizeGuide #TrouserFit #KidsFashion #MensFashion #ShopSmart",
+    "hook": "Still guessing trouser sizes? This guide will solve it forever! 📏",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "notes": "Size guides have very high save rate – great for organic reach"
+  },
+  {
+    "num": 41,
+    "date": "18 Jun 2026",
+    "raw_date": "2026-06-18",
+    "day": "Thursday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Pants (Kids)",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Active Kids Denim",
+    "objective": "Engagement",
+    "idea": "Kids Active Jeans Reel – Denim That Moves With Your Child",
+    "brief": "High energy reel of kids running jumping playing in denim jeans – outdoor setting",
+    "static_img": "Active kids in denim jeans reel",
+    "desc": "Denim that keeps up with your most active child! 👖🔥 Stretchy comfortable and super stylish!",
+    "vis_cap": "Denim for the most active kids 👖🔥",
+    "caption": "Our kids denim jeans can handle ANYTHING! 😄👖 Running jumping climbing – these jeans move with your child while looking absolutely cool! Shop now 👇",
+    "cta": "Shop Kids Jeans",
+    "hashtags": "#KidsJeans #DenimKids #KidsFashion #ActiveKids #JeansForKids",
+    "hook": "Can your kids jeans handle THIS much energy? Ours can! 👖🔥",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Jeans are high demand product – energetic reel drives engagement"
+  },
+  {
+    "num": 42,
+    "date": "19 Jun 2026",
+    "raw_date": "2026-06-19",
+    "day": "Friday",
+    "week": "Week 3",
+    "platform": "WhatsApp",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Flash Sale",
+    "objective": "Sales",
+    "idea": "24-Hour Flash Sale on Tees – 20% OFF",
+    "brief": "Countdown timer graphic in red and white",
+    "static_img": "Flash sale timer",
+    "desc": "⚡ FLASH SALE – 20% OFF kids tees for the next 24 hours only!",
+    "vis_cap": "Flash Sale Alert! ⚡",
+    "caption": "24 hours. 20% OFF. Do not miss out! Order now 👇",
+    "cta": "Order before midnight!",
+    "hashtags": "#FlashSale #KidsTees #LimitedOffer #HurryUp",
+    "hook": "20% OFF ends at midnight ⏰",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Urgency drives WhatsApp conversions"
+  },
+  {
+    "num": 43,
+    "date": "19 Jun 2026",
+    "raw_date": "2026-06-19",
+    "day": "Friday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Girl Frocks",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Frock Designs",
+    "objective": "Awareness",
+    "idea": "Girls Summer Frocks – New Designs Flat-lay Reveal",
+    "brief": "Beautiful flat-lay of 4 girls frocks in pastel and floral patterns on white background",
+    "static_img": "Girls frocks new designs flat-lay",
+    "desc": "✨ New girls frock designs just arrived! Pretty pastel and floral patterns for your little princess 🌸",
+    "vis_cap": "New frock designs just arrived 🌸✨",
+    "caption": "Pretty new frock designs just landed! 🌸 Pastel floral and absolutely gorgeous – your little princess will LOVE these! Shop now before they sell out 👇",
+    "cta": "Shop Girls Frocks",
+    "hashtags": "#GirlFrocks #NewArrivals #KidsGirlFashion #FrockDesigns #LittlePrincess",
+    "hook": "New girls frock designs just arrived – which one is YOUR daughter? 🌸",
+    "time": "10:30 AM",
+    "status": "Scheduled",
+    "notes": "Product flat-lay always performs well – no UGC needed"
+  },
+  {
+    "num": 44,
+    "date": "19 Jun 2026",
+    "raw_date": "2026-06-19",
+    "day": "Friday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Social Proof",
+    "angle": "Dermatologist Approved",
+    "objective": "Trust",
+    "idea": "Dermatologist Approved Badge Post for Baby Cosmetics",
+    "brief": "Clean professional graphic; dermatologist badge + product",
+    "static_img": "Derm approved badge graphic",
+    "desc": "✅ Dermatologist Tested & Approved for Baby Skin 🏥 Your baby is in safe hands.",
+    "vis_cap": "Certified safe for your little one ✅",
+    "caption": "Your peace of mind matters to us. 💚 Our baby cosmetics are dermatologist tested and approved for the most sensitive baby skin 🍼",
+    "cta": "Shop With Confidence",
+    "hashtags": "#DermatologistApproved #BabyCosmetics #SafeBaby #TrustedBrand",
+    "hook": "Would you trust your babys skin to just ANYONE? Here is our proof ✅",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Trust signals = conversion booster"
+  },
+  {
+    "num": 45,
+    "date": "20 Jun 2026",
+    "raw_date": "2026-06-20",
+    "day": "Saturday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Night Suites (Kids)",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Nighttime Routine",
+    "objective": "Engagement",
+    "idea": "Bedtime Routine Reel – Getting Ready for Bed",
+    "brief": "Cute reel of child getting ready for bed in night suit",
+    "static_img": "Bedtime routine reel",
+    "desc": "The cutest bedtime routine you will ever see 🌙",
+    "vis_cap": "The most adorable bedtime ever 🥰",
+    "caption": "When bedtime looks this cute even kids do not mind! 😄 Shop our cozy night suites 🌙",
+    "cta": "Shop Sleepwear",
+    "hashtags": "#BedtimeRoutine #KidsSleepwear #NightSuit #CuteKids",
+    "hook": "Is your kids bedtime THIS cute? 😍",
+    "time": "9:00 PM",
+    "status": "Scheduled",
+    "notes": "Routine content = highly relatable for parents"
+  },
+  {
+    "num": 46,
+    "date": "20 Jun 2026",
+    "raw_date": "2026-06-20",
+    "day": "Saturday",
+    "week": "Week 3",
+    "platform": "WhatsApp",
+    "niche": "Baby Suites",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Baby Gift Offer",
+    "objective": "Sales",
+    "idea": "Baby Suite Special Offer with Free Gift Wrap",
+    "brief": "Cute baby-themed promotional graphic",
+    "static_img": "Baby suite promo graphic",
+    "desc": "🎁 NEW Baby Suites in Stock! Perfect gift for newborns – order now & get FREE gift wrap! 🎀",
+    "vis_cap": "Free gift wrap on baby suites! 🎀",
+    "caption": "NEW baby suites just arrived! 🍼 Every order comes with FREE gift wrapping – perfect for baby showers! 🎁",
+    "cta": "Order Now",
+    "hashtags": "#BabySuites #BabyShower #FreeGiftwrap #NewbornGift",
+    "hook": "FREE gift wrap on every baby suite order! 🎀",
+    "time": "9:30 AM",
+    "status": "Scheduled",
+    "notes": "Gift angle drives conversions"
+  },
+  {
+    "num": 47,
+    "date": "20 Jun 2026",
+    "raw_date": "2026-06-20",
+    "day": "Saturday",
+    "week": "Week 3",
+    "platform": "Facebook",
+    "niche": "Baby Bath Towel",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Product Features",
+    "objective": "Awareness",
+    "idea": "Baby Bath Towel – 5 Features That Make It Perfect for Your Baby",
+    "brief": "Clean infographic with hooded bath towel image and 5 feature callouts: soft absorbent hooded safe quick-dry",
+    "static_img": "Baby bath towel features infographic",
+    "desc": "5 reasons why our baby bath towel is the best for your little one 🛁🤍",
+    "vis_cap": "5 reasons to love our baby bath towel 🛁🤍",
+    "caption": "Not all baby towels are the same! 🛁 Here are 5 reasons why our hooded baby bath towel is the BEST choice for your little one – ultra soft super absorbent and absolutely adorable! 💙",
+    "cta": "Shop Baby Towels",
+    "hashtags": "#BabyBathTowel #BabyEssentials #HoodedTowel #BabyCare #NewbornMust",
+    "hook": "5 reasons why this baby bath towel is different from the rest 🛁🤍",
+    "time": "1:00 PM",
+    "status": "Scheduled",
+    "notes": "Features post builds confidence in product – no UGC needed"
+  },
+  {
+    "num": 48,
+    "date": "21 Jun 2026",
+    "raw_date": "2026-06-21",
+    "day": "Sunday",
+    "week": "Week 3",
+    "platform": "Instagram",
+    "niche": "Casual T-Shirts (Kids)",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Father's Day Special",
+    "objective": "Engagement",
+    "idea": "Father & Son Matching Tee Reel",
+    "brief": "Warm family video; dad and son in matching colors",
+    "static_img": "Father-son matching tees",
+    "desc": "Twinning is winning 👨‍👦 Happy Fathers Day!",
+    "vis_cap": "Father's Day feels ❤️",
+    "caption": "The best Fathers Day gift? Matching with your mini-me! 👨‍👦 Shop our tee collection and twin up! ❤️",
+    "cta": "Gift it today!",
+    "hashtags": "#FathersDay #TwinningOutfits #DadAndSon #KidsTees",
+    "hook": "Dad + Mini = the cutest combo 👨‍👦",
+    "time": "11:00 AM",
+    "status": "Scheduled",
+    "notes": "Fathers Day is June 21"
+  },
+  {
+    "num": 49,
+    "date": "22 Jun 2026",
+    "raw_date": "2026-06-22",
+    "day": "Monday",
+    "week": "Week 4",
+    "platform": "Instagram",
+    "niche": "Trousers (Kids & Men)",
+    "post_type": "Reel",
+    "pillar": "Lifestyle",
+    "angle": "Styling Tips",
+    "objective": "Engagement",
+    "idea": "How to Style Kids Trousers 3 Different Ways – Outfit Reel",
+    "brief": "Fast-cut styling reel showing same trouser styled in 3 different outfit combinations",
+    "static_img": "Kids trouser 3 outfit styling reel",
+    "desc": "3 completely different outfits with just ONE trouser! 🔥 Style hack unlocked!",
+    "vis_cap": "1 trouser = 3 looks 🔥",
+    "caption": "Who said you need a full wardrobe? 😄 Watch how ONE trouser can give you 3 completely different looks for your child! 🔥 Style hack of the week – save this reel!",
+    "cta": "Save this reel!",
+    "hashtags": "#KidsStyling #TrouserStyle #OutfitIdeas #StyleHack #KidsFashion",
+    "hook": "1 trouser. 3 completely different looks. Watch this! 🔥",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "Styling reels get maximum saves and shares"
+  },
+  {
+    "num": 50,
+    "date": "22 Jun 2026",
+    "raw_date": "2026-06-22",
+    "day": "Monday",
+    "week": "Week 4",
+    "platform": "WhatsApp",
+    "niche": "Baby Face Towel",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Baby Bundle",
+    "objective": "Sales",
+    "idea": "Baby Face Towel 3-Pack Offer",
+    "brief": "Clean product bundle image",
+    "static_img": "Baby towel bundle promo",
+    "desc": "🍼 3-Pack Baby Face Towels – now available! Soft gentle & affordable. Order today!",
+    "vis_cap": "3-Pack deal for baby essentials! 🍼",
+    "caption": "Baby essentials made easy! 🤍 Get our 3-pack organic face towels – gentle on skin easy on budget 👶",
+    "cta": "Order Now",
+    "hashtags": "#BabyTowels #BabyEssentials #BabyBundle #OrganicBaby",
+    "hook": "The most essential item for every new mum 🍼✨",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Bundle offer = higher AOV"
+  },
+  {
+    "num": 51,
+    "date": "23 Jun 2026",
+    "raw_date": "2026-06-23",
+    "day": "Tuesday",
+    "week": "Week 4",
+    "platform": "Facebook",
+    "niche": "Trousers (Kids & Men)",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "Mens Trouser Styles",
+    "objective": "Awareness",
+    "idea": "Mens Trouser Collection – 3 Must-Have Styles for Every Man",
+    "brief": "Clean editorial flat-lay of 3 trouser styles: formal, casual, semi-formal on white background",
+    "static_img": "Mens 3 trouser styles flat-lay",
+    "desc": "Every man needs these 3 trouser styles in his wardrobe 👔 Which one is your go-to?",
+    "vis_cap": "3 trouser styles every man needs 👔",
+    "caption": "Are you wearing the right trouser for every occasion? 👔 From formal to casual – we have got all 3 styles you need! Swipe to see which one fits your style 👇",
+    "cta": "Shop Mens Trousers",
+    "hashtags": "#MensTrousers #MensFashion #PakistanMens #TrouserStyle #MensWardrobe",
+    "hook": "Every man needs these 3 trouser styles – do you have them all? 👔",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "notes": "Mens fashion content performs well on Facebook"
+  },
+  {
+    "num": 52,
+    "date": "23 Jun 2026",
+    "raw_date": "2026-06-23",
+    "day": "Tuesday",
+    "week": "Week 4",
+    "platform": "Facebook",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Educational",
+    "angle": "Baby Skincare Routine",
+    "objective": "Engagement",
+    "idea": "Baby Morning Skincare 4-Step Routine Guide",
+    "brief": "Step-by-step infographic; morning routine 4 steps",
+    "static_img": "Baby routine infographic",
+    "desc": "Your complete baby morning skincare routine 🌅 Save this for tomorrow!",
+    "vis_cap": "Morning routine made easy 🌅",
+    "caption": "Every new mum needs this! 💚 A complete 4-step baby morning skincare routine – save this post for tomorrow morning 🌅",
+    "cta": "Save this post!",
+    "hashtags": "#BabyRoutine #BabySkincare #NewMomTips #MorningRoutine",
+    "hook": "Are you doing your babys skincare routine correctly? 🌅",
+    "time": "12:00 PM",
+    "status": "Scheduled",
+    "notes": "High save rate = organic reach boost"
+  },
+  {
+    "num": 53,
+    "date": "24 Jun 2026",
+    "raw_date": "2026-06-24",
+    "day": "Wednesday",
+    "week": "Week 4",
+    "platform": "WhatsApp",
+    "niche": "Baby Hat",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Hat Bundle Deal",
+    "objective": "Sales",
+    "idea": "Baby Hat 2-Pack Offer",
+    "brief": "Simple product promo with bright background",
+    "static_img": "Baby hat 2-pack promo",
+    "desc": "👒 Baby Hat 2-Pack – protect & style your little one! Limited stock – order now!",
+    "vis_cap": "2-Pack baby hat deal! 👒",
+    "caption": "Protect your baby AND look adorable doing it! 👒 Get our 2-pack baby hats – perfect value! 🎀",
+    "cta": "Order Now",
+    "hashtags": "#BabyHat #BundleDeal #BabyEssentials #SummerBaby",
+    "hook": "2 hats = 2x the cuteness 👒💕",
+    "time": "9:30 AM",
+    "status": "Scheduled",
+    "notes": "Bundle always improves order value"
+  },
+  {
+    "num": 54,
+    "date": "25 Jun 2026",
+    "raw_date": "2026-06-25",
+    "day": "Thursday",
+    "week": "Week 4",
+    "platform": "Instagram",
+    "niche": "Boy Suites",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "New Arrivals",
+    "objective": "Awareness",
+    "idea": "New Kids Boy Suites Collection – Fresh Designs Just Dropped",
+    "brief": "Bright editorial product carousel showing 4 new boys suite designs",
+    "static_img": "New boys suite collection flat-lay",
+    "desc": "✨ NEW boys suites just arrived! Fresh designs for every little gentleman – shop now!",
+    "vis_cap": "New kids suites just landed ✨👔",
+    "caption": "NEW boys suite collection is here! 😍 Fresh designs just dropped for your little gentleman – limited stock available! Which one is your favorite? Comment below 👇",
+    "cta": "Shop Kids Suites",
+    "hashtags": "#KidsSuites #BoySuites #NewArrivals #KidsFashion #LittleGentleman",
+    "hook": "NEW kids suites just dropped – your little gentleman needs to see this! 👔",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "notes": "New drop content always spikes reach"
+  },
+  {
+    "num": 55,
+    "date": "25 Jun 2026",
+    "raw_date": "2026-06-25",
+    "day": "Thursday",
+    "week": "Week 4",
+    "platform": "Facebook",
+    "niche": "Pants (Kids)",
+    "post_type": "Post",
+    "pillar": "Product Showcase",
+    "angle": "New Jeans Collection",
+    "objective": "Awareness",
+    "idea": "New Kids Jeans Collection – Fresh Denim Styles Just Arrived",
+    "brief": "Flat-lay of 3-4 denim jeans styles on clean light background with NEW badge",
+    "static_img": "New kids jeans collection flat-lay",
+    "desc": "👖 NEW kids jeans collection just arrived! Fresh denim styles for boys and girls – shop now!",
+    "vis_cap": "New kids jeans just dropped 👖✨",
+    "caption": "Fresh denim alert! 👖 Our NEW kids jeans collection just arrived – multiple styles sizes and fits available! Which one is your childs favorite? Comment below 👇",
+    "cta": "Shop New Jeans",
+    "hashtags": "#KidsJeans #NewArrivals #DenimKids #FreshDrop #KidsFashion",
+    "hook": "NEW kids jeans just dropped – fresh denim styles for every child! 👖✨",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "notes": "New arrival post for jeans – replaces school pants"
+  },
+  {
+    "num": 56,
+    "date": "26 Jun 2026",
+    "raw_date": "2026-06-26",
+    "day": "Friday",
+    "week": "Week 4",
+    "platform": "Facebook",
+    "niche": "Girl Frocks",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Flash Sale",
+    "objective": "Sales",
+    "idea": "Girls Frocks Flash Sale – 25% OFF This Weekend Only",
+    "brief": "Bright cheerful flash sale banner with girls frock images and 25% OFF badge",
+    "static_img": "Girls frocks flash sale banner",
+    "desc": "🌸 FLASH SALE – 25% OFF all girls frocks! This weekend only – all sizes available!",
+    "vis_cap": "Girls Frocks 25% OFF Flash Sale! 🌸",
+    "caption": "Flash sale alert! 🌸 25% OFF on ALL girls frocks – this weekend only! Every pretty design every size – your little princess deserves the best at the best price! Order now 👇",
+    "cta": "Shop Now",
+    "hashtags": "#GirlFrocks #FlashSale #KidsGirlFashion #WeekendSale #FrockSale",
+    "hook": "25% OFF girls frocks – this weekend only! 🌸 Do not miss this!",
+    "time": "12:00 PM",
+    "status": "Scheduled",
+    "notes": "Flash sale on Facebook – strong engagement driver"
+  },
+  {
+    "num": 57,
+    "date": "27 Jun 2026",
+    "raw_date": "2026-06-27",
+    "day": "Saturday",
+    "week": "Week 4",
+    "platform": "WhatsApp",
+    "niche": "Trousers (Kids & Men)",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Flash Sale",
+    "objective": "Sales",
+    "idea": "Weekend Flash Sale – Kids & Mens Trousers 20% OFF",
+    "brief": "Bold red and white flash sale banner with countdown timer graphic",
+    "static_img": "Trouser flash sale banner",
+    "desc": "⚡ FLASH SALE – 20% OFF all kids and mens trousers! This weekend only!",
+    "vis_cap": "⚡ Flash Sale – 20% OFF Trousers!",
+    "caption": "⚡ FLASH SALE is LIVE! 20% OFF on ALL trousers – kids and mens! This weekend only – order before stock runs out! 👖 Tap to shop now 👇",
+    "cta": "Order Now",
+    "hashtags": "#FlashSale #TrouserSale #KidsFashion #MensFashion #WeekendDeal",
+    "hook": "⚡ FLASH SALE ALERT – 20% OFF trousers! Do not scroll past this!",
+    "time": "8:30 AM",
+    "status": "Scheduled",
+    "notes": "Flash sale urgency drives instant WhatsApp conversions"
+  },
+  {
+    "num": 58,
+    "date": "27 Jun 2026",
+    "raw_date": "2026-06-27",
+    "day": "Saturday",
+    "week": "Week 4",
+    "platform": "Facebook",
+    "niche": "Boy Suites",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Weekend Sale",
+    "objective": "Sales",
+    "idea": "Kids Boy Suites Weekend Sale – 20% OFF All Sizes",
+    "brief": "Bold weekend sale banner with boys suite images and 20% OFF badge",
+    "static_img": "Kids suites weekend sale banner",
+    "desc": "🎉 WEEKEND SALE – 20% OFF all kids boy suites! All sizes available!",
+    "vis_cap": "Kids Suites 20% OFF this weekend! 🎉",
+    "caption": "Weekend sale is LIVE! 🎉 20% OFF on ALL kids boy suites – every style every size! Your little gentleman deserves to look sharp without breaking the bank! Order now 👇",
+    "cta": "Shop Now",
+    "hashtags": "#KidsSuites #WeekendSale #BoySuites #KidsFashion #SaleAlert",
+    "hook": "20% OFF kids suites this weekend only – do not miss this! 🎉",
+    "time": "7:00 PM",
+    "status": "Scheduled",
+    "notes": "Weekend sale on Facebook – evening post for maximum reach"
+  },
+  {
+    "num": 59,
+    "date": "28 Jun 2026",
+    "raw_date": "2026-06-28",
+    "day": "Sunday",
+    "week": "Week 4",
+    "platform": "WhatsApp",
+    "niche": "Boy Suites",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Bundle Deal",
+    "objective": "Sales",
+    "idea": "Kids Boy Suites – Buy 2 Get 1 Free Weekend Deal",
+    "brief": "Bold promotional banner showing boys suites with Buy 2 Get 1 Free badge",
+    "static_img": "Boys suite bundle deal banner",
+    "desc": "🎉 BUY 2 GET 1 FREE on all kids boy suites! Limited time – order now!",
+    "vis_cap": "Buy 2 Get 1 FREE on kids suites! 🎉",
+    "caption": "The deal every parent has been waiting for! 🎉 Buy 2 kids boy suites and get 1 ABSOLUTELY FREE! Limited stock – do not miss this! Order now 👇",
+    "cta": "Order Now",
+    "hashtags": "#KidsSuites #BoySuites #BundleDeal #FreeOffer #KidsFashion",
+    "hook": "Buy 2 kids suites GET 1 FREE – this deal will not last! 🎉",
+    "time": "8:00 AM",
+    "status": "Scheduled",
+    "notes": "Weekend bundle deal = high conversions on WhatsApp"
+  },
+  {
+    "num": 60,
+    "date": "28 Jun 2026",
+    "raw_date": "2026-06-28",
+    "day": "Sunday",
+    "week": "Week 4",
+    "platform": "WhatsApp",
+    "niche": "Baby Cosmetics",
+    "post_type": "Post",
+    "pillar": "Promotion",
+    "angle": "Bundle Deal",
+    "objective": "Sales",
+    "idea": "Baby Cosmetics Bundle Pack – Everything in One Box at Special Price",
+    "brief": "Clean white product bundle image showing all baby cosmetics together in a gift-style arrangement",
+    "static_img": "Baby cosmetics bundle pack image",
+    "desc": "🎁 Baby Cosmetics Bundle Pack – lotion powder oil and more in ONE special bundle!",
+    "vis_cap": "Complete baby care bundle 🎁🤍",
+    "caption": "Get everything your baby needs in ONE bundle! 🎁 Our baby cosmetics bundle pack includes lotion powder oil and more – all at a special discounted price! Perfect for new mums and baby shower gifts! 🍼 Order now 👇",
+    "cta": "Order Bundle Now",
+    "hashtags": "#BabyCosmetics #BabyBundle #BabyCare #NewMumEssentials #BabyShowerGift",
+    "hook": "Everything your baby needs – in ONE box at ONE special price! 🎁",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "notes": "Bundle deal always drives higher order value"
   }
 ];
-
 const NICHE_COLORS = {
-  "Casual T-Shirts (Kids)": "#ff6b6b",
-  "Trousers (Kids & Men)": "#4ecdc4",
-  "Pants (Kids)": "#45b7d1",
-  "Night Suites (Kids)": "#96ceb4",
-  "Baby Suites": "#ffeaa7",
-  "Girl Frocks": "#dda0dd",
-  "Baby Face Towel": "#98d8c8",
-  "Baby Bath Towel": "#87ceeb",
-  "Baby Hat": "#f0e68c",
-  "Baby Cosmetics": "#ffb347",
-  "Boy Suites": "#b0c4de"
+  "Casual T-Shirts (Kids)":"#ff6b6b","Trousers (Kids & Men)":"#4ecdc4",
+  "Pants (Kids)":"#45b7d1","Night Suites (Kids)":"#96ceb4","Baby Suites":"#ffeaa7",
+  "Girl Frocks":"#dda0dd","Baby Face Towel":"#98d8c8","Baby Bath Towel":"#87ceeb",
+  "Baby Hat":"#f0e68c","Baby Cosmetics":"#ffb347","Boy Suites":"#b0c4de",
+  "Kids Shorts":"#c8a2c8","Mens Shorts":"#90ee90"
 };
+const WEEK_DATES = {"Week 1":"June 1–7, 2026","Week 2":"June 8–14, 2026","Week 3":"June 15–21, 2026","Week 4":"June 22–28, 2026","Week 5":"June 29–30, 2026"};
 
-// Populate niche filter
 const nicheSelect = document.getElementById('f-niche');
-[...new Set(POSTS.map(p => p.niche))].forEach(n => {
-  const o = document.createElement('option');
-  o.value = n; o.textContent = n;
-  nicheSelect.appendChild(o);
-});
+[...new Set(POSTS.map(p=>p.niche))].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;nicheSelect.appendChild(o);});
 
-// Stats
-document.getElementById('s-ig').textContent = POSTS.filter(p=>p.platform==='Instagram').length;
-document.getElementById('s-fb').textContent = POSTS.filter(p=>p.platform==='Facebook').length;
-document.getElementById('s-wa').textContent = POSTS.filter(p=>p.platform==='WhatsApp').length;
-document.getElementById('s-reel').textContent = POSTS.filter(p=>p.post_type==='Reel').length;
-document.getElementById('s-carousel').textContent = POSTS.filter(p=>p.post_type==='Carousel').length;
-document.getElementById('s-post').textContent = POSTS.filter(p=>p.post_type==='Post').length;
+document.getElementById('s-ig').textContent=POSTS.filter(p=>p.platform==='Instagram').length;
+document.getElementById('s-fb').textContent=POSTS.filter(p=>p.platform==='Facebook').length;
+document.getElementById('s-wa').textContent=POSTS.filter(p=>p.platform==='WhatsApp').length;
+document.getElementById('s-reel').textContent=POSTS.filter(p=>p.post_type==='Reel').length;
+document.getElementById('s-carousel').textContent=POSTS.filter(p=>p.post_type==='Carousel').length;
+document.getElementById('s-post').textContent=POSTS.filter(p=>p.post_type==='Post').length;
 
-let currentView = 'cards';
+let currentView='cards';
 
-function getFiltered() {
-  const search = document.getElementById('search').value.toLowerCase();
-  const plat = document.getElementById('f-platform').value;
-  const niche = document.getElementById('f-niche').value;
-  const type = document.getElementById('f-type').value;
-  const week = document.getElementById('f-week').value;
-  const obj = document.getElementById('f-objective').value;
-  return POSTS.filter(p => {
-    if (plat && p.platform !== plat) return false;
-    if (niche && p.niche !== niche) return false;
-    if (type && p.post_type !== type) return false;
-    if (week && p.week !== week) return false;
-    if (obj && p.objective !== obj) return false;
-    if (search) {
-      const hay = [p.idea,p.caption,p.hook,p.niche,p.hashtags,p.desc,p.cta,p.notes,p.brief].join(' ').toLowerCase();
-      if (!hay.includes(search)) return false;
-    }
+function getFiltered(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const plat=document.getElementById('f-platform').value;
+  const niche=document.getElementById('f-niche').value;
+  const type=document.getElementById('f-type').value;
+  const week=document.getElementById('f-week').value;
+  const obj=document.getElementById('f-objective').value;
+  return POSTS.filter(p=>{
+    if(plat&&p.platform!==plat)return false;
+    if(niche&&p.niche!==niche)return false;
+    if(type&&p.post_type!==type)return false;
+    if(week&&p.week!==week)return false;
+    if(obj&&p.objective!==obj)return false;
+    if(search){const hay=[p.idea,p.caption,p.hook,p.niche,p.hashtags,p.desc,p.cta,p.notes,p.brief].join(' ').toLowerCase();if(!hay.includes(search))return false;}
     return true;
   });
 }
 
-const WEEK_DATES = {
-  "Week 1": "June 1 – 7, 2026",
-  "Week 2": "June 8 – 14, 2026",
-  "Week 3": "June 15 – 21, 2026",
-  "Week 4": "June 22 – 28, 2026",
-  "Week 5": "June 29 – 30, 2026"
-};
-
-function render() {
-  const filtered = getFiltered();
-  document.getElementById('count-badge').textContent = `${filtered.length} post${filtered.length!==1?'s':''}`;
-  document.getElementById('empty-state').style.display = filtered.length === 0 ? 'block' : 'none';
-
-  if (currentView === 'cards') {
-    document.getElementById('cards-container').style.display = '';
-    document.getElementById('table-view').classList.remove('active');
-    renderCards(filtered);
-  } else {
-    document.getElementById('cards-container').style.display = 'none';
-    document.getElementById('table-view').classList.add('active');
-    renderTable(filtered);
-  }
+function render(){
+  const filtered=getFiltered();
+  document.getElementById('count-badge').textContent=`${filtered.length} post${filtered.length!==1?'s':''}`;
+  document.getElementById('empty-state').style.display=filtered.length===0?'block':'none';
+  if(currentView==='cards'){document.getElementById('cards-container').style.display='';document.getElementById('table-view').classList.remove('active');renderCards(filtered);}
+  else{document.getElementById('cards-container').style.display='none';document.getElementById('table-view').classList.add('active');renderTable(filtered);}
 }
 
-function renderCards(filtered) {
-  const container = document.getElementById('cards-container');
-  const byWeek = {};
-  filtered.forEach(p => {
-    if (!byWeek[p.week]) byWeek[p.week] = [];
-    byWeek[p.week].push(p);
-  });
-  const weekOrder = ['Week 1','Week 2','Week 3','Week 4','Week 5'];
-  let html = '';
-  weekOrder.forEach(wk => {
-    if (!byWeek[wk]) return;
-    const posts = byWeek[wk];
-    const wkNum = wk.split(' ')[1];
-    html += `<div class="week-section">
-      <div class="week-header week-${wkNum}">
-        <span class="week-title">${wk}</span>
-        <span class="week-dates">${WEEK_DATES[wk]||''}</span>
-        <span class="week-count">${posts.length} post${posts.length!==1?'s':''}</span>
-      </div>
-      <div class="card-grid">`;
-    posts.forEach(p => {
-      const color = NICHE_COLORS[p.niche] || '#888';
-      html += `<div class="card" data-num="${p.num}" onclick="openModal(${p.num})">
-        <span class="card-num">#${p.num}</span>
-        <div class="card-top">
-          <span class="niche-dot" style="background:${color}"></span>
-          <span class="card-niche">${p.niche}</span>
-          <span class="platform-badge plat-${p.platform}">${p.platform}</span>
-          <span class="post-type-badge">${p.post_type}</span>
-        </div>
+function renderCards(filtered){
+  const container=document.getElementById('cards-container');
+  const byWeek={};
+  filtered.forEach(p=>{if(!byWeek[p.week])byWeek[p.week]=[];byWeek[p.week].push(p);});
+  let html='';
+  ['Week 1','Week 2','Week 3','Week 4','Week 5'].forEach(wk=>{
+    if(!byWeek[wk])return;
+    const ps=byWeek[wk],wkNum=wk.split(' ')[1];
+    html+=`<div class="week-section"><div class="week-header week-${wkNum}"><span class="week-title">${wk}</span><span class="week-dates">${WEEK_DATES[wk]||''}</span><span class="week-count">${ps.length} posts</span></div><div class="card-grid">`;
+    ps.forEach(p=>{
+      const color=NICHE_COLORS[p.niche]||'#888';
+      html+=`<div class="card" onclick="openModal(${p.num})"><span class="card-num">#${p.num}</span>
+        <div class="card-top"><span class="niche-dot" style="background:${color}"></span><span class="card-niche">${p.niche}</span><span class="platform-badge plat-${p.platform}">${p.platform}</span><span class="post-type-badge">${p.post_type}</span></div>
         <div class="card-body">
-          <div class="card-date">
-            <span>${p.date}</span>
-            <span class="day-pill">${p.day}</span>
-            <span class="card-time">🕐 ${p.time}</span>
-          </div>
+          <div class="card-date"><span>${p.date}</span><span class="day-pill">${p.day}</span><span class="card-time">🕐 ${p.time}</span></div>
           <div class="card-idea">${p.idea}</div>
           <div class="card-hook">"${p.hook}"</div>
           <div class="card-caption">${p.caption}</div>
-          <div class="card-meta">
-            <span class="meta-pill pillar">${p.pillar}</span>
-            <span class="meta-pill objective">${p.objective}</span>
-          </div>
+          <div class="card-meta"><span class="meta-pill pillar">${p.pillar}</span><span class="meta-pill objective">${p.objective}</span></div>
           <div class="card-cta">→ ${p.cta}</div>
-        </div>
-      </div>`;
+        </div></div>`;
     });
-    html += `</div></div>`;
+    html+=`</div></div>`;
   });
-  container.innerHTML = html;
+  container.innerHTML=html;
 }
 
-function renderTable(filtered) {
-  const tbody = document.getElementById('table-body');
-  tbody.innerHTML = filtered.map(p => `<tr onclick="openModal(${p.num})" style="cursor:pointer">
-    <td>${p.num}</td>
-    <td>${p.date}</td>
-    <td>${p.day}</td>
-    <td>${p.week}</td>
+function renderTable(filtered){
+  document.getElementById('table-body').innerHTML=filtered.map(p=>`<tr onclick="openModal(${p.num})" style="cursor:pointer">
+    <td>${p.num}</td><td>${p.date}</td><td>${p.day}</td><td>${p.week}</td>
     <td><span class="platform-badge plat-${p.platform}">${p.platform}</span></td>
     <td style="color:${NICHE_COLORS[p.niche]||'#888'}">${p.niche}</td>
     <td><span class="post-type-badge">${p.post_type}</span></td>
-    <td>${p.pillar}</td>
-    <td><span class="meta-pill objective">${p.objective}</span></td>
+    <td>${p.pillar}</td><td><span class="meta-pill objective">${p.objective}</span></td>
     <td>${p.time}</td>
     <td style="max-width:180px;white-space:normal;font-weight:600">${p.idea}</td>
-    <td style="color:#c4b5fd;font-style:italic">${p.hook.substring(0,60)}…</td>
-    <td>${p.cta}</td>
-    <td><span class="status-badge">${p.status}</span></td>
+    <td style="color:#c4b5fd;font-style:italic">${p.hook.substring(0,55)}…</td>
+    <td>${p.cta}</td><td><span class="status-badge">${p.status}</span></td>
   </tr>`).join('');
 }
 
-function openModal(num) {
-  const p = POSTS.find(x => x.num === num);
-  if (!p) return;
-  const color = NICHE_COLORS[p.niche] || '#888';
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-platform">
+function openModal(num){
+  const p=POSTS.find(x=>x.num===num);if(!p)return;
+  const color=NICHE_COLORS[p.niche]||'#888';
+  document.getElementById('modal-content').innerHTML=`
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
       <span class="platform-badge plat-${p.platform}">${p.platform}</span>
       <span class="post-type-badge">${p.post_type}</span>
       <span class="status-badge">${p.status}</span>
@@ -1938,81 +1747,29 @@ function openModal(num) {
       <span class="meta-pill objective">${p.objective}</span>
       <span class="meta-pill" style="color:#f9a8d4">${p.angle}</span>
     </div>
-    <div class="modal-section">
-      <div class="modal-label">🪝 Hook</div>
-      <div class="modal-value" style="color:#c4b5fd;font-style:italic">${p.hook}</div>
-    </div>
+    <div class="modal-section"><div class="modal-label">🪝 Hook</div><div class="modal-value" style="color:#c4b5fd;font-style:italic">${p.hook}</div></div>
     <div class="modal-grid">
-      <div class="modal-section">
-        <div class="modal-label">💡 Content Idea</div>
-        <div class="modal-value">${p.idea}</div>
-      </div>
-      <div class="modal-section">
-        <div class="modal-label">🎯 Objective</div>
-        <div class="modal-value">${p.objective}</div>
-      </div>
+      <div class="modal-section"><div class="modal-label">💡 Content Idea</div><div class="modal-value">${p.idea}</div></div>
+      <div class="modal-section"><div class="modal-label">🎯 Objective</div><div class="modal-value">${p.objective}</div></div>
     </div>
-    <div class="modal-section">
-      <div class="modal-label">✍️ Post Caption</div>
-      <div class="modal-value">${p.caption}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-label">🖼 Visual Caption</div>
-      <div class="modal-value">${p.vis_cap}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-label">🎨 Design Brief</div>
-      <div class="modal-value">${p.brief}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-label">🖼 Static Image</div>
-      <div class="modal-value">${p.static_img}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-label">📝 Description</div>
-      <div class="modal-value">${p.desc}</div>
-    </div>
+    <div class="modal-section"><div class="modal-label">✍️ Post Caption</div><div class="modal-value">${p.caption}</div></div>
+    <div class="modal-section"><div class="modal-label">🖼 Visual Caption</div><div class="modal-value">${p.vis_cap}</div></div>
+    <div class="modal-section"><div class="modal-label">🎨 Design Brief</div><div class="modal-value">${p.brief}</div></div>
+    <div class="modal-section"><div class="modal-label">🖼 Static Image</div><div class="modal-value">${p.static_img}</div></div>
+    <div class="modal-section"><div class="modal-label">📝 Description</div><div class="modal-value">${p.desc}</div></div>
     <div class="modal-grid">
-      <div class="modal-section">
-        <div class="modal-label">📣 CTA</div>
-        <div class="modal-value" style="color:#f9a8d4;font-weight:600">${p.cta}</div>
-      </div>
-      <div class="modal-section">
-        <div class="modal-label">📌 Content Angle</div>
-        <div class="modal-value">${p.angle}</div>
-      </div>
+      <div class="modal-section"><div class="modal-label">📣 CTA</div><div class="modal-value" style="color:#f9a8d4;font-weight:600">${p.cta}</div></div>
+      <div class="modal-section"><div class="modal-label">📌 Content Angle</div><div class="modal-value">${p.angle}</div></div>
     </div>
-    <div class="modal-section">
-      <div class="modal-label">#️⃣ Hashtags</div>
-      <div class="modal-hashtags">${p.hashtags}</div>
-    </div>
-    <div class="modal-section">
-      <div class="modal-label">📒 Notes</div>
-      <div class="modal-value">${p.notes}</div>
-    </div>
-  `;
+    <div class="modal-section"><div class="modal-label">#️⃣ Hashtags</div><div class="modal-hashtags">${p.hashtags}</div></div>
+    <div class="modal-section"><div class="modal-label">📒 Notes</div><div class="modal-value">${p.notes}</div></div>`;
   document.getElementById('modal-overlay').classList.add('open');
 }
 
-document.getElementById('modal-close').onclick = () =>
-  document.getElementById('modal-overlay').classList.remove('open');
-document.getElementById('modal-overlay').onclick = (e) => {
-  if (e.target === document.getElementById('modal-overlay'))
-    document.getElementById('modal-overlay').classList.remove('open');
-};
-
-document.querySelectorAll('.view-tab').forEach(btn => {
-  btn.onclick = () => {
-    currentView = btn.dataset.view;
-    document.querySelectorAll('.view-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    render();
-  };
-});
-
-['search','f-platform','f-niche','f-type','f-week','f-objective'].forEach(id =>
-  document.getElementById(id).addEventListener('input', render));
-
+document.getElementById('modal-close').onclick=()=>document.getElementById('modal-overlay').classList.remove('open');
+document.getElementById('modal-overlay').onclick=(e)=>{if(e.target===document.getElementById('modal-overlay'))document.getElementById('modal-overlay').classList.remove('open');};
+document.querySelectorAll('.view-tab').forEach(btn=>{btn.onclick=()=>{currentView=btn.dataset.view;document.querySelectorAll('.view-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();};});
+['search','f-platform','f-niche','f-type','f-week','f-objective'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 render();
 </script>
 </body>
